@@ -668,6 +668,50 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .stock-rab-val:hover{opacity:.7;}
 .stock-rab-val.no-edit{cursor:default;text-decoration:none;}
 .stock-rab-val.no-edit:hover{opacity:1;}
+.arm-toolbar{position:sticky;top:68px;z-index:30;background:var(--bg);padding:8px 0 10px;margin:-8px 0 8px;display:flex;flex-direction:column;gap:10px;}
+.arm-filtros{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.arm-filtros .filter-btn{padding:7px 14px;}
+.arm-count{margin-left:auto;font-size:12px;color:var(--text2);font-family:var(--mono);}
+#vista-armazones .arm-img-wrap{position:relative;background:#fff;}
+#vista-armazones .arm-img-wrap img{padding:6px;}
+.arm-badge{position:absolute;top:8px;left:8px;box-shadow:0 2px 6px rgba(0,0,0,.25);}
+.arm-agotado .arm-img-wrap img{opacity:.55;filter:grayscale(.6);}
+.arm-marca{font-size:11px;font-weight:800;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em;line-height:1.3;}
+.arm-modelo{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--text);margin:3px 0 8px;line-height:1.25;word-break:break-word;}
+.arm-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.arm-tag{font-size:11px;padding:3px 7px;border-radius:6px;background:var(--surface);border:1px solid var(--border);color:var(--text2);font-family:var(--mono);}
+.arm-tag-med{color:var(--text);}
+.arm-precio{margin-top:8px;font-family:var(--mono);font-size:13px;color:var(--amber);font-weight:700;}
+.arm-grupo-tit{margin-bottom:12px;font-size:15px;font-weight:700;}
+.arm-grupo-tit span{font-size:12px;color:var(--text2);font-weight:400;}
+.arm-ver-mas{display:flex;margin:16px auto 4px;justify-content:center;}
+.arm-chips{display:none;}
+.arm-chip{flex:0 0 auto;background:var(--card);border:1px solid var(--border);color:var(--text2);border-radius:999px;padding:8px 13px;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;min-height:38px;}
+.arm-chip span{font-family:var(--mono);font-size:11px;opacity:.7;margin-left:3px;}
+.arm-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+@media(max-width:900px){
+  .arm-toolbar{top:56px;}
+  .arm-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;margin-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .arm-chips::-webkit-scrollbar{display:none;}
+  .arm-sidebar{display:none!important;}
+  /* En el celular los números de pedidos tapaban media pantalla de armazones */
+  body[data-vista="armazones"] .stats-bar{display:none;}
+}
+#vista-armazones .empty a{color:var(--accent2);font-weight:700;}
+/* El buscador queda fijo arriba: la lista de marcas va debajo de él */
+#vista-armazones .arm-sidebar{top:184px;max-height:calc(100vh - 200px);}
+@media(max-width:500px){
+  #vista-armazones .stock-grid{grid-template-columns:1fr 1fr;gap:9px;}
+  #vista-armazones .stock-card-body{padding:9px 10px;}
+  .arm-modelo{font-size:14.5px;margin-bottom:6px;}
+  .arm-tag{font-size:10.5px;padding:2px 6px;}
+  .arm-badge{top:6px;left:6px;font-size:10px;padding:2px 6px;}
+  #vista-armazones .stock-rab-wrap{padding:8px 10px;}
+  #vista-armazones .stock-rab-label{font-size:9px;}
+  #vista-armazones .stock-rab-val{font-size:19px;}
+  .arm-refresh-txt{display:none;}
+  .arm-filtros .filter-btn{padding:6px 11px;font-size:12.5px;}
+}
 
 /* CRISTALES GRILLA */
 .cris-layout{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start;}
@@ -986,17 +1030,24 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 
     <!-- VISTA ARMAZONES -->
     <div id="vista-armazones" style="display:none">
-      <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap">
-        <div class="buscador-wrap" style="flex:1;margin-bottom:0">
-          <svg class="buscador-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input type="text" id="buscador-arm" class="buscador-input" placeholder="Buscar por marca, código, color o material..." oninput="filtrarArmazones(this.value)" onkeydown="if(event.key==='Escape'){event.preventDefault();this.value='';filtrarArmazones('');}">
+      <div class="arm-toolbar">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div class="buscador-wrap" style="flex:1;margin-bottom:0;min-width:200px">
+            <svg class="buscador-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="buscador-arm" class="buscador-input" placeholder="Modelo, código, color..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" oninput="filtrarArmazones(this.value)" onkeydown="if(event.key==='Escape'){event.preventDefault();this.value='';filtrarArmazones('');}if(event.key==='Enter')this.blur();">
+          </div>
+          <button class="btn-refresh" onclick="cargarArmazones()" title="Recargar armazones">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+            <span class="arm-refresh-txt">Refrescar</span>
+          </button>
         </div>
-        <button class="btn-refresh" onclick="cargarArmazones()" title="Recargar armazones">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
-          Refrescar
-        </button>
+        <div class="arm-filtros" role="group" aria-label="Filtrar por stock">
+          <button class="filter-btn active" data-arm-stock="todos" onclick="setArmStock('todos')">Todos</button>
+          <button class="filter-btn" data-arm-stock="stock" onclick="setArmStock('stock')">Con stock</button>
+          <button class="filter-btn" data-arm-stock="agotado" onclick="setArmStock('agotado')">Agotados</button>
+          <span id="arm-count" class="arm-count" style="display:none"></span>
+        </div>
       </div>
-      <div id="arm-count" style="font-size:12px;color:var(--text2);margin-bottom:10px;display:none"></div>
       <div id="arm-list"><div class="empty"><div class="empty-icon">👓</div><h3>Cargando...</h3></div></div>
     </div>
 
@@ -1715,6 +1766,7 @@ function doLogout(){try{localStorage.removeItem(SESSION_STORAGE_KEY);localStorag
 // ══ NAVEGACIÓN ══
 function setVista(vista,btn){
   VISTA_ACTUAL=vista;
+  document.body.dataset.vista=vista;
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active','active-purple'));
   if(btn){btn.classList.add(vista==='nueva-venta'?'active-purple':'active');}
   ['pedidos','armazones','cristales','nueva-venta'].forEach(v=>{
@@ -3432,49 +3484,118 @@ async function cargarArmazones(){
   document.getElementById('buscador-arm').value='';
   try{
     let data=await apiGet('armazones_stock','?order=created_at.desc&limit=2000');
-    ARMAZONES=data;renderArmazones('');
-    const c=document.getElementById('arm-count');
-    if(c){c.textContent=`${data.length} armazón${data.length!==1?'es':''} cargados`;c.style.display='block';}
+    ARMAZONES=data;_ARM_BUSQ='';_ARM_LIM=ARM_TANDA;renderArmazones('');
     // Solo redibujar pedidos si es la primera carga del catálogo y hay alguna tarjeta desplegada que muestre armazón
     if(!teniaArmazones&&document.querySelector('.pedido-card.open'))renderPedidos();
   }catch(e){
     if(list)list.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><h3>No disponible</h3><p>Se sincroniza al encender la PC de la óptica</p></div>';
     const c=document.getElementById('arm-count');
-    if(c){c.textContent='Error al conectar';c.style.display='block';c.style.color='var(--red)';}
+    if(c){c.textContent='Error al conectar';c.style.display='inline';c.style.color='var(--red)';}
   }finally{
     _CARGANDO_ARMAZONES=false;
   }
 }
-function filtrarArmazones(txt){renderArmazones(txt.toLowerCase());}
+/* Armazones (17/11/2026): pensado para que Rabaquino los controle desde el
+   celular.
+   - Búsqueda por palabras sueltas en cualquier orden y sin importar tildes,
+     guiones ni espacios: "lome 6011 c2" o "yj6011" encuentran YJ-6011 C2.
+   - En el celular las marcas van en una tira deslizable arriba (antes la
+     lista entera de ~40 marcas tapaba los modelos).
+   - Ordenados por código y color, así los colores de un modelo quedan juntos.
+   - Filtro Con stock / Agotados y medidas del armazón en cada tarjeta. */
+let ARM_STOCK_FILTRO='todos';
+const ARM_TANDA=90;
+let _ARM_LIM=ARM_TANDA;
+let _ARM_BUSQ='';
+function _armNorm(t){return String(t??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+/* Errores de tipeo que vienen del programa (ACETAO, MEETAL...): se muestran y
+   se buscan con el nombre bien escrito, sin tocar el dato guardado. */
+const _ARM_MAT_FIX={AACETATO:'ACETATO',ACEATO:'ACETATO',ACETAO:'ACETATO',ACETATPO:'ACETATO',ACETGATO:'ACETATO',ACETQTO:'ACETATO',INYECTYADO:'INYECTADO',MEETAL:'METAL',METALE:'METAL'};
+function _armMaterial(a){const m=String(a.material||'').trim().toUpperCase();return _ARM_MAT_FIX[m]||m;}
+function _armStock(a){const n=parseInt(a.stock,10);return isNaN(n)?0:n;}
+function _armHay(a){
+  if(a._hay===undefined){
+    const base=_armNorm([a.marca,a.codigo,a.color,_armMaterial(a)].filter(Boolean).join(' '));
+    a._hay=base+' '+base.replace(/[^a-z0-9]/g,'');
+  }
+  return a._hay;
+}
+const _armCmp=new Intl.Collator('es',{numeric:true,sensitivity:'base'});
+function _armOrden(x,y){return _armCmp.compare(x.marca||'',y.marca||'')||_armCmp.compare(x.codigo||'',y.codigo||'')||_armCmp.compare(x.color||'',y.color||'');}
+function _armPasaStock(a){
+  if(ARM_STOCK_FILTRO==='stock')return _armStock(a)>0;
+  if(ARM_STOCK_FILTRO==='agotado')return _armStock(a)<=0;
+  return true;
+}
+function _armBuscar(txt){
+  const tokens=_armNorm(txt).split(/\s+/).map(t=>t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
+  if(!tokens.length)return null;
+  return ARMAZONES.filter(a=>{const h=_armHay(a);return tokens.every(t=>h.includes(t));});
+}
+function filtrarArmazones(txt){_ARM_BUSQ=String(txt||'');_ARM_LIM=ARM_TANDA;renderArmazones(_ARM_BUSQ);}
+function setArmStock(v){
+  ARM_STOCK_FILTRO=v;_ARM_LIM=ARM_TANDA;
+  document.querySelectorAll('[data-arm-stock]').forEach(b=>b.classList.toggle('active',b.dataset.armStock===v));
+  renderArmazones(_ARM_BUSQ);
+}
+function armVerMas(){_ARM_LIM+=ARM_TANDA;renderArmazones(_ARM_BUSQ);}
+function _armMedidas(a){
+  const n=v=>{const s=String(v??'').trim();return s&&s!=='0'?s:'';};
+  const k=n(a.k),p=n(a.p),al=n(a.a),d=n(a.d);
+  const partes=[];
+  if(k||p)partes.push(`${k||'?'}□${p||'?'}`);
+  if(al)partes.push(`A ${al}`);
+  if(d)partes.push(`D ${d}`);
+  return partes.join(' · ');
+}
 function renderArmazonCard(a){
   const esRab=SESSION?.sucursales==='todas';
-  const st=parseInt(a.stock||'0');
+  const st=_armStock(a);
   const foto=a.imagen?safeUrl(imgUrl(a.imagen)):'';
-  const srV=parseInt(a.stock_rabaquino||'0');
+  const srV=parseInt(a.stock_rabaquino||'0')||0;
   const srCol=srV===0?'var(--red)':srV<5?'var(--amber)':'var(--green)';
   const srHtml=esRab
-    ?`<span class="stock-rab-val" id="sr-${esc(a.id)}" style="color:${srCol}" title="Click para editar" onclick="editarStockRab(${jsId(a.id)},${srV})">${srV}</span>`
+    ?`<span class="stock-rab-val" id="sr-${esc(a.id)}" style="color:${srCol}" title="Tocá para editar" onclick="editarStockRab(${jsId(a.id)},${srV})">${srV}</span>`
     :`<span class="stock-rab-val no-edit" style="color:${srCol}">${srV}</span>`;
-  return`<div class="stock-card">
-    <div class="arm-img-wrap">${foto?`<img src="${esc(foto)}" alt="${esc(a.codigo||'')}" loading="lazy" onclick="abrirFoto('${jsq(foto)}')">`:'<span class="arm-img-placeholder">👓</span>'}</div>
+  const med=_armMedidas(a);
+  const titulo=[a.codigo,a.color].filter(Boolean).join(' ');
+  return`<div class="stock-card${st>0?'':' arm-agotado'}">
+    <div class="arm-img-wrap">${foto?`<img src="${esc(foto)}" alt="${esc(titulo)}" loading="lazy" onclick="abrirFoto('${jsq(foto)}')" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'arm-img-placeholder',textContent:'👓'}))">`:'<span class="arm-img-placeholder">👓</span>'}
+      <span class="stock-badge arm-badge ${st>0?'stock-ok':'stock-no'}">${st>0?'Roma: '+st:'AGOTADO'}</span></div>
     <div class="stock-card-body">
-      <div class="stock-card-header"><span class="stock-marca">${esc(a.marca||'—')}</span><span class="stock-badge ${st>0?'stock-ok':'stock-no'}">${st>0?'Roma: '+st:'AGOTADO'}</span></div>
-      <div class="stock-row"><span class="stock-key">Código</span><span class="stock-val">${esc(a.codigo||'—')}</span></div>
-      <div class="stock-row"><span class="stock-key">Color</span><span class="stock-val">${esc(a.color||'—')}</span></div>
-      <div class="stock-row"><span class="stock-key">Material</span><span class="stock-val">${esc(a.material||'—')}</span></div>
-      ${a.precio_venta?`<div class="stock-row"><span class="stock-key">Precio</span><span class="stock-val" style="color:var(--amber)">$${esc(a.precio_venta)}</span></div>`:''}
+      <div class="arm-marca">${esc(a.marca||'—')}</div>
+      <div class="arm-modelo">${esc(titulo||'Sin código')}</div>
+      <div class="arm-tags">${_armMaterial(a)?`<span class="arm-tag">${esc(_armMaterial(a))}</span>`:''}${med?`<span class="arm-tag arm-tag-med" title="Calibre □ puente · alto · diagonal">${esc(med)}</span>`:''}</div>
+      ${a.precio_venta?`<div class="arm-precio">$${esc(a.precio_venta)}</div>`:''}
     </div>
     <div class="stock-rab-wrap"><span class="stock-rab-label">Stock Rabaquino</span>${srHtml}</div>
   </div>`;
 }
-function setArmTab(key){ARM_TAB_ACTIVO=key;renderArmazones('');}
+function _armGridHtml(items){
+  const vis=items.slice(0,_ARM_LIM);
+  const resto=items.length-vis.length;
+  return`<div class="stock-grid">${vis.map(renderArmazonCard).join('')}</div>`+
+    (resto>0?`<button class="btn-refresh arm-ver-mas" onclick="armVerMas()">Mostrar ${Math.min(resto,ARM_TANDA)} más (quedan ${resto})</button>`:'');
+}
+function _armContador(n,total){
+  const c=document.getElementById('arm-count');
+  if(!c)return;
+  c.style.color='';
+  c.textContent=n===total?`${total} armazones`:`${n} de ${total}`;
+  c.style.display=ARMAZONES.length?'inline':'none';
+}
+function setArmTab(key){
+  ARM_TAB_ACTIVO=key;_ARM_LIM=ARM_TANDA;renderArmazones('');
+  const v=document.getElementById('vista-armazones');
+  if(v&&window.innerWidth<=900&&v.getBoundingClientRect().top<0)v.scrollIntoView({block:'start',behavior:'smooth'});
+}
 function _armGrupos(){
   const grupos={};
   ARMAZONES.forEach(a=>{const key=a.marca||'SIN MARCA';if(!grupos[key])grupos[key]=[];grupos[key].push(a);});
   return grupos;
 }
 function _armSidebarItemHtml(key,its){
-  const disp=its.filter(a=>parseInt(a.stock||'0')>0).length;
+  const disp=its.filter(a=>_armStock(a)>0).length;
   const ag=its.length-disp;
   const act=key===ARM_TAB_ACTIVO;
   return`<div class="cris-tipo-item ${act?'active':''}" onclick="setArmTab('${jsq(key)}')"><div class="cris-tipo-item-row"><div class="cris-tipo-item-check">${act?'✓':''}</div><div class="cris-tipo-item-name">${esc(key)}</div></div><div class="cris-tipo-item-stats"><span style="color:var(--green)">✓ ${disp}</span>${ag>0?`<span style="color:var(--red)">✗ ${ag}</span>`:''}</div></div>`;
@@ -3483,8 +3604,8 @@ function renderArmSidebarList(){
   const cont=document.getElementById('arm-sidebar-list');
   if(!cont)return;
   const grupos=_armGrupos();
-  let keys=Object.keys(grupos).sort();
-  if(ARM_MARCA_BUSQ)keys=keys.filter(k=>k.toLowerCase().includes(ARM_MARCA_BUSQ));
+  let keys=Object.keys(grupos).sort(_armCmp.compare);
+  if(ARM_MARCA_BUSQ)keys=keys.filter(k=>_armNorm(k).includes(_armNorm(ARM_MARCA_BUSQ)));
   if(!keys.length){cont.innerHTML='<div class="cris-sidebar-empty">Sin marcas</div>';return;}
   cont.innerHTML=keys.map(key=>_armSidebarItemHtml(key,grupos[key])).join('');
 }
@@ -3492,22 +3613,38 @@ function filtrarMarcasArm(txt){ARM_MARCA_BUSQ=txt.toLowerCase();renderArmSidebar
 function renderArmazones(filtro){
   const list=document.getElementById('arm-list');
   if(!list)return;
-  let items=ARMAZONES;
-  if(filtro){
-    items=items.filter(a=>(a.marca||'').toLowerCase().includes(filtro)||(a.codigo||'').toLowerCase().includes(filtro)||(a.color||'').toLowerCase().includes(filtro)||(a.material||'').toLowerCase().includes(filtro));
-    if(!items.length){list.innerHTML='<div class="empty"><div class="empty-icon">👓</div><h3>Sin resultados</h3></div>';return;}
-    // Modo búsqueda: grilla plana con todos los resultados, sin agrupar por marca
-    list.innerHTML=`<div class="stock-grid">${items.map(renderArmazonCard).join('')}</div>`;
+  const total=ARMAZONES.length;
+  if(!total){list.innerHTML='<div class="empty"><div class="empty-icon">👓</div><h3>Sin armazones</h3></div>';_armContador(0,0);return;}
+  const encontrados=_armBuscar(filtro);
+  if(encontrados){
+    // Modo búsqueda: todas las marcas juntas, ordenadas por marca, código y color
+    const items=encontrados.filter(_armPasaStock).sort(_armOrden);
+    _armContador(items.length,total);
+    if(!items.length){
+      const otros=encontrados.length&&ARM_STOCK_FILTRO!=='todos'
+        ?`<p>Hay ${encontrados.length} con ese texto en <a href="#" onclick="event.preventDefault();setArmStock('todos')">Todos</a></p>`
+        :'<p>Probá con menos palabras o solo el número del modelo</p>';
+      list.innerHTML=`<div class="empty"><div class="empty-icon">👓</div><h3>Sin resultados</h3>${otros}</div>`;
+      return;
+    }
+    list.innerHTML=_armGridHtml(items);
     return;
   }
-  if(!items.length){list.innerHTML='<div class="empty"><div class="empty-icon">👓</div><h3>Sin resultados</h3></div>';return;}
   const grupos=_armGrupos();
-  const keys=Object.keys(grupos).sort();
+  const keys=Object.keys(grupos).sort(_armCmp.compare);
   if(!ARM_TAB_ACTIVO||!grupos[ARM_TAB_ACTIVO])ARM_TAB_ACTIVO=keys[0];
-  const activos=grupos[ARM_TAB_ACTIVO]||[];
-  const gridHtml=`<div class="stock-grid">${activos.map(renderArmazonCard).join('')}</div>`;
-  list.innerHTML=`<div class="cris-layout"><div class="cris-sidebar"><div class="cris-sidebar-head"><div class="cris-sidebar-title">Marcas</div><input class="cris-sidebar-search" placeholder="Buscar marca..." value="${esc(ARM_MARCA_BUSQ)}" oninput="filtrarMarcasArm(this.value)"></div><div class="cris-sidebar-list" id="arm-sidebar-list"></div></div><div class="cris-main"><div style="margin-bottom:12px;font-size:15px;font-weight:700">${esc(ARM_TAB_ACTIVO)} <span style="font-size:12px;color:var(--text2);font-weight:400">(${activos.length})</span></div>${gridHtml}</div></div>`;
+  const todosMarca=grupos[ARM_TAB_ACTIVO]||[];
+  const activos=todosMarca.filter(_armPasaStock).sort(_armOrden);
+  _armContador(activos.length,todosMarca.length);
+  const chips=keys.map(k=>`<button class="arm-chip${k===ARM_TAB_ACTIVO?' active':''}" onclick="setArmTab('${jsq(k)}')">${esc(k)} <span>${grupos[k].length}</span></button>`).join('');
+  const vacio=`<div class="empty"><div class="empty-icon">👓</div><h3>${ARM_STOCK_FILTRO==='stock'?'Ninguno con stock':'Ninguno agotado'} en ${esc(ARM_TAB_ACTIVO)}</h3></div>`;
+  const gridHtml=activos.length?_armGridHtml(activos):vacio;
+  const cuenta=activos.length!==todosMarca.length?`${activos.length} de ${todosMarca.length}`:`${activos.length}`;
+  list.innerHTML=`<div class="arm-chips" id="arm-chips">${chips}</div><div class="cris-layout"><div class="cris-sidebar arm-sidebar"><div class="cris-sidebar-head"><div class="cris-sidebar-title">Marcas</div><input class="cris-sidebar-search" placeholder="Buscar marca..." value="${esc(ARM_MARCA_BUSQ)}" oninput="filtrarMarcasArm(this.value)"></div><div class="cris-sidebar-list" id="arm-sidebar-list"></div></div><div class="cris-main"><div class="arm-grupo-tit">${esc(ARM_TAB_ACTIVO)} <span>(${cuenta})</span></div>${gridHtml}</div></div>`;
   renderArmSidebarList();
+  // Que la marca elegida quede a la vista en la tira del celular
+  const act=list.querySelector('.arm-chip.active');
+  if(act){const tira=act.parentElement;tira.scrollLeft=act.offsetLeft-tira.clientWidth/2+act.clientWidth/2;}
 }
 
 async function editarStockRab(id,val){
