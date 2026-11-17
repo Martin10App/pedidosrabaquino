@@ -913,7 +913,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
     </div>
     <div class="topbar-right">
       <div id="sucursal-badge" class="sucursal-badge" style="display:none"></div>
-      <button id="btn-notificaciones" class="top-action" type="button" onclick="activarAvisos()" title="Activar avisos de nuevos pedidos en Windows">
+      <button id="btn-notificaciones" class="top-action" type="button" onclick="activarAvisos()" title="Activar avisos de nuevos pedidos en este equipo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="txt-notificaciones">Activar avisos</span>
       </button>
       <div id="conn-badge" class="conn-badge"><div class="conn-dot"></div><span id="conn-badge-text">Conectado</span></div>
@@ -1657,6 +1657,7 @@ function abrirSesion(session,recordar=false){
     document.getElementById('topbar-title').textContent=`Portal Óptica ${suc.charAt(0).toUpperCase()+suc.slice(1)}`;
   }
   actualizarBotonAvisos();
+  suscribirPush(false);
   PEDIDOS=[];_MARCA_CAMBIOS='';_ULTIMA_COMPLETA=0;_PULSO_CAMBIO_PREV=null;
   cargarPedidos(true).then(()=>{if(location.hash==='#pendientes')irAPrimerPendiente();});
   startPolling();
@@ -4160,16 +4161,30 @@ function nvLimpiar(){
   nv_actualizarBtnEstado();
 }
 
-// ══ AVISOS DE WINDOWS ══
+// ══ AVISOS (Windows, Android y iPhone) ══
+/* Hay dos caminos y se usan los dos:
+   - Push: el servidor manda el aviso apenas entra el pedido y llega aunque el
+     portal esté cerrado o el teléfono bloqueado. Es el único que anda en
+     iPhone (iOS congela la página en segundo plano) y en Android con la
+     pantalla apagada.
+   - Local: con el portal abierto, el sondeo ve el pedido y muestra el aviso
+     él mismo. Usan el mismo tag, así que si llegan los dos no se duplican. */
+function _iosSinInstalar(){return _ESIOS&&!(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true);}
+function _pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+
 function actualizarBotonAvisos(){
   const btn=document.getElementById('btn-notificaciones');
   const txt=document.getElementById('txt-notificaciones');
   if(!btn||!txt)return;
   btn.classList.remove('ok','denied');
+  btn.disabled=false;
+  if(_iosSinInstalar()){
+    // En iPhone Safari ni ofrece el permiso si no está en la pantalla de inicio
+    txt.textContent='Activar avisos';return;
+  }
   if(!('Notification' in window)){
     txt.textContent='Avisos no disponibles';btn.classList.add('denied');btn.disabled=true;return;
   }
-  btn.disabled=false;
   if(Notification.permission==='granted'){
     txt.textContent='Avisos activos';btn.classList.add('ok');
   }else if(Notification.permission==='denied'){
@@ -4177,10 +4192,51 @@ function actualizarBotonAvisos(){
   }else txt.textContent='Activar avisos';
 }
 
+function _b64aBytes(b64){
+  const pad='='.repeat((4-b64.length%4)%4);
+  const raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));
+  return Uint8Array.from(raw,c=>c.charCodeAt(0));
+}
+
+/* Registra este dispositivo en el servidor para recibir push.
+   prueba=true: el servidor manda un aviso de prueba (camino completo).
+   Devuelve true si quedó registrado. Silencioso si prueba=false. */
+async function suscribirPush(prueba){
+  try{
+    if(!TOKEN||!_pushSoportado()||Notification.permission!=='granted')return false;
+    const base=window.PORTAL_ASSET_BASE||'./';
+    // Fuera de opticaroma.store (GitHub Pages, prueba local) no hay /api.
+    if(!/opticaroma\.store$/i.test(location.hostname))return false;
+    const reg=await navigator.serviceWorker.register(base+'sw.js',{scope:base}).then(()=>navigator.serviceWorker.ready);
+    const info=await (await fetch('/api/rabaquino/push')).json();
+    if(!info.success||!info.clave){if(prueba)showToast(info.error||'El servidor no tiene los avisos configurados','err');return false;}
+    let sub=await reg.pushManager.getSubscription();
+    // Si la suscripción es de otra clave (cambió la del servidor), se rehace.
+    if(sub&&sub.options&&sub.options.applicationServerKey){
+      const actual=btoa(String.fromCharCode(...new Uint8Array(sub.options.applicationServerKey))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+      if(actual!==info.clave.replace(/=+$/,'')){try{await sub.unsubscribe();}catch(e){}sub=null;}
+    }
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:_b64aBytes(info.clave)});
+    const j=sub.toJSON();
+    const r=await (await fetch('/api/rabaquino/push',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({endpoint:j.endpoint,keys:j.keys,prueba:!!prueba})})).json();
+    if(!r.success){if(prueba)showToast(r.error||'No se pudieron activar los avisos','err');return false;}
+    return prueba?(r.prueba_enviada!==false):true;
+  }catch(e){
+    console.warn('suscribirPush',e);
+    if(prueba)showToast('No se pudo registrar este equipo para avisos','err');
+    return false;
+  }
+}
+
 async function activarAvisos(){
-  if(!('Notification' in window)){showToast('Este navegador no admite avisos de Windows','err');return;}
+  if(_iosSinInstalar()){
+    showToast('En iPhone: Compartir → Agregar a inicio, y abrí el portal desde ese icono para activar los avisos','err');
+    return;
+  }
+  if(!('Notification' in window)){showToast('Este navegador no admite avisos','err');return;}
   if(Notification.permission==='denied'){
-    showToast('Windows bloqueó los avisos. Habilitalos desde el candado del navegador.','err');
+    showToast(_ESIOS?'Los avisos están bloqueados: Ajustes → Notificaciones → Pedidos Roma':'Los avisos están bloqueados. Habilitalos desde el candado del navegador.','err');
     actualizarBotonAvisos();return;
   }
   let permiso=Notification.permission;
@@ -4189,8 +4245,11 @@ async function activarAvisos(){
   if(permiso!=='granted'){showToast('No se activaron los avisos','err');return;}
   localStorage.setItem('avisos_rabaquino','activos');
   playNotif('roma');
-  await mostrarNotificacionSistema({id:'prueba',cliente:'Avisos activados',sucursal:'Portal Óptica Roma'},true);
-  showToast('Avisos de Windows activados y sonido probado','ok');
+  // El aviso de prueba lo manda el servidor por push: si llega, este equipo
+  // va a recibir los pedidos aunque el portal esté cerrado.
+  const ok=await suscribirPush(true);
+  if(ok)showToast('Avisos activados: te llegó uno de prueba','ok');
+  else await mostrarNotificacionSistema({id:'prueba',cliente:'Avisos activados',sucursal:'Portal Óptica Roma'},true);
 }
 
 async function mostrarNotificacionSistema(p,esPrueba=false){
@@ -4247,6 +4306,7 @@ if('serviceWorker' in navigator){
   });
   navigator.serviceWorker.addEventListener('message',(event)=>{
     if(event.data?.type==='IR_A_PENDIENTES')irAPrimerPendiente();
+    if(event.data?.type==='REFRESCAR'&&SESSION)cargarPedidos();
   });
 }
 
