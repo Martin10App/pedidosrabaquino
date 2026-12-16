@@ -1858,7 +1858,23 @@ function _setConn(ok){
 // ══ LICENCIAS (rediseño 05/11/2026) ══
 // El programa sube el PDF y además un resumen (datos). Con datos se abre la
 // pantalla animada; sin datos (programa viejo) se abre el PDF como antes.
-let LICENCIA_ACTUAL=null,_LICENCIAS_YA_CARGO=false;
+// LICENCIA_ACTUAL es el año que se tocó último; LICENCIAS_ANIOS, todos los vigentes
+// (en diciembre conviven el año en curso y el que viene).
+let LICENCIA_ACTUAL=null,LICENCIAS_ANIOS=[],_LICENCIAS_YA_CARGO=false;
+function _licFila(d){
+  return {anio:d.anio,archivo:d.archivo_nombre,actualizado_at:d.actualizado_at,empleado:d.ultimo_empleado,fecha_dia_txt:d.ultima_fecha_dia_txt,accion:d.ultima_accion,datos:d.datos||null};
+}
+/* A cada persona le suma las licencias de los otros años: "Hoy", "Próximas" y
+   "vuelve el" tienen que ver también lo que está del otro lado de fin de año. */
+function _licUnirAnios(filas){
+  const con=filas.filter(L=>L.datos&&Array.isArray(L.datos.empleados));
+  const porEmp={};
+  con.forEach(L=>L.datos.empleados.forEach(x=>{const k=LicPanel.claveNom(x.nombre);porEmp[k]=(porEmp[k]||[]).concat(x.tramos||[]);}));
+  Object.values(porEmp).forEach(ts=>ts.sort((a,b)=>a.desde.localeCompare(b.desde)));
+  con.forEach(L=>L.datos.empleados.forEach(x=>{x.tramos=porEmp[LicPanel.claveNom(x.nombre)];}));
+  return filas;
+}
+function _licSinVer(L){return !!L.actualizado_at&&localStorage.getItem('licencias_seen_'+L.anio)!==L.actualizado_at;}
 async function cargarLicencias(){
   try{
     const prevAt=LICENCIA_ACTUAL?LICENCIA_ACTUAL.actualizado_at:null;
@@ -1866,7 +1882,8 @@ async function cargarLicencias(){
     const res=await fetch('/api/rabaquino/licencias');
     const json=await res.json();
     const d=json.success?json.data:null;
-    LICENCIA_ACTUAL=d?{anio:d.anio,archivo:d.archivo_nombre,actualizado_at:d.actualizado_at,empleado:d.ultimo_empleado,fecha_dia_txt:d.ultima_fecha_dia_txt,accion:d.ultima_accion,datos:d.datos||null}:null;
+    LICENCIAS_ANIOS=_licUnirAnios((d?(Array.isArray(json.anios)&&json.anios.length?json.anios:[d]):[]).map(_licFila));
+    LICENCIA_ACTUAL=d?(LICENCIAS_ANIOS.find(x=>x.anio===d.anio)||_licFila(d)):null;
     _LICENCIAS_YA_CARGO=true;
     renderLicenciaBanner();
     if(yaCargo&&LICENCIA_ACTUAL&&LICENCIA_ACTUAL.actualizado_at&&LICENCIA_ACTUAL.actualizado_at!==prevAt){
@@ -1874,8 +1891,7 @@ async function cargarLicencias(){
       playNotif('roma');
       showToast('📅 '+(av||'Se actualizaron las licencias de Óptica Roma'),'nuevo');
       if(document.getElementById('licp-velo')&&LICENCIA_ACTUAL.datos&&Array.isArray(LICENCIA_ACTUAL.datos.empleados)){
-        const f=_licFechaTxt(LICENCIA_ACTUAL);
-        LicPanel.abrir(LICENCIA_ACTUAL.datos,{actualizado:f,cuando:f.toUpperCase(),onPdf:abrirLicenciasPdf});
+        _licMostrarAnio(LICENCIA_ACTUAL);
       }
     }
   }catch(e){/* degradar silenciosamente */}
@@ -1894,8 +1910,7 @@ function renderLicenciaBanner(){
   if(!el)return;
   const L=LICENCIA_ACTUAL;
   if(!L||!L.archivo){el.style.display='none';return;}
-  const seen=localStorage.getItem('licencias_seen_'+L.anio);
-  const hayCambio=!!L.actualizado_at&&seen!==L.actualizado_at;
+  const hayCambio=LICENCIAS_ANIOS.some(_licSinVer);
   el.classList.toggle('cambio',hayCambio);
   const D=L.datos;
   const partes=[];let avs='',badgeExtra='';
@@ -1923,7 +1938,21 @@ function renderLicenciaBanner(){
         return `${n} (vuelve el ${esc(LicPanel.corto(LicPanel.vuelve(t,x)))})`;
       }).join(' y ');
       partes.push(`<span><b>Hoy:</b> ${detHoy}</span>`);
-    }else if(prox){
+    }
+    if(hayCambio){
+      // El último cambio es uno solo: si pidió varios días seguidos, acá se ven todos.
+      const todas=D.empleados.flatMap(x=>(x.tramos||[]).filter(t=>t.desde>hoyIso).map(t=>({x,t}))).sort((a,b)=>a.t.desde.localeCompare(b.t.desde));
+      if(todas.length){
+        const grupos=[];
+        todas.slice(0,5).forEach(({x,t})=>{
+          const n=LicPanel.nom(x.nombre);let g=grupos[grupos.length-1];
+          if(!g||g.n!==n){g={n,f:[]};grupos.push(g);}
+          const medio=t.tipo==='media_manana'?' (mañana)':t.tipo==='media_tarde'?' (tarde)':t.tipo==='licencia_media'?' (medio día)':'';
+          g.f.push(LicPanel.corto(LicPanel.fd(t.desde))+(t.hasta!==t.desde?' al '+LicPanel.corto(LicPanel.fd(t.hasta)):'')+medio);
+        });
+        partes.push(`<span><b>Próximas:</b> ${esc(grupos.map(g=>g.n+' '+g.f.join(', ')).join(' · '))}${todas.length>5?` y ${todas.length-5} más`:''}</span>`);
+      }
+    }else if(!hoy.length&&prox){
       const diasFaltan=Math.round((LicPanel.fd(prox.t.desde)-LicPanel.fd(hoyIso))/86400000);
       const nProx=esc(LicPanel.nom(prox.x.nombre));
       const esMedioProx=prox.t.tipo==='media_manana'||prox.t.tipo==='media_tarde';
@@ -1935,7 +1964,7 @@ function renderLicenciaBanner(){
       if(!partes.length||diasFaltan<=7){
         partes.push(`<span><b>${diasFaltan===1?'Mañana':'Próxima'}:</b> ${nProx} ${detProx}</span>`);
       }
-    }else if(!partes.length){
+    }else if(!hoy.length&&!partes.length){
       partes.push('<span>Hoy trabaja todo el equipo</span>');
     }
     const claveEmp=LicPanel.claveNom(L.empleado||(D.ultimo&&D.ultimo.empleado)||'');
@@ -1952,7 +1981,7 @@ function renderLicenciaBanner(){
   el.innerHTML=`
     ${avs?`<div class="lic-avs">${avs}</div>`:`<div class="lic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>`}
     <div class="lic-body">
-      <div class="lic-title">Licencias ${esc(L.anio)}${hayCambio?' <span class="lic-new">NUEVO</span>':''}${badgeExtra}</div>
+      <div class="lic-title">Licencias ${esc(LICENCIAS_ANIOS.map(x=>x.anio).sort().join(' y ')||L.anio)}${hayCambio?' <span class="lic-new">NUEVO</span>':''}${badgeExtra}</div>
       <div class="lic-sub">${partes.join('<span class="lic-sub-sep">·</span>')}</div>
     </div>
     <button class="lic-cta" onclick="event.stopPropagation();abrirLicenciasActual()">Ver licencias →</button>`;
@@ -1961,19 +1990,34 @@ function renderLicenciaBanner(){
 function abrirLicenciasActual(){
   const L=LICENCIA_ACTUAL;
   if(!L||!L.archivo){showToast('Las licencias todavía no se subieron','');return;}
-  if(L.actualizado_at)localStorage.setItem('licencias_seen_'+L.anio,L.actualizado_at);
+  LICENCIAS_ANIOS.forEach(x=>{if(x.actualizado_at)localStorage.setItem('licencias_seen_'+x.anio,x.actualizado_at);});
   renderLicenciaBanner();
   if(!L.datos||!Array.isArray(L.datos.empleados)){abrirLicenciasPdf();return;}
+  _licMostrarAnio(L);
+}
+/* Abre el panel de un año y, si hay más de uno, pone los botones para cambiar. */
+function _licMostrarAnio(L){
+  if(!L.datos||!Array.isArray(L.datos.empleados)){abrirLicenciasPdf(L);return;}
   const f=_licFechaTxt(L);
-  LicPanel.abrir(L.datos,{actualizado:f,cuando:f.toUpperCase(),onPdf:abrirLicenciasPdf});
+  const velo=LicPanel.abrir(L.datos,{actualizado:f,cuando:f.toUpperCase(),onPdf:()=>abrirLicenciasPdf(L)});
+  const acc=velo.querySelector('.licp-acc');
+  if(!acc||LICENCIAS_ANIOS.length<2)return;
+  [...LICENCIAS_ANIOS].sort((a,b)=>b.anio-a.anio).forEach(x=>{
+    const b=document.createElement('button');
+    b.className='licp-btn';b.textContent=x.anio;
+    const activo=x.anio===L.anio;
+    b.setAttribute('aria-pressed',String(activo));
+    if(activo)b.style.cssText='background:var(--purple);border-color:var(--purple);color:#fff';
+    else b.onclick=()=>_licMostrarAnio(x);
+    acc.prepend(b);
+  });
 }
 /* El PDF exige sesion. window.open(url) no manda X-Rabaquino-Token
    (el envoltorio de fetch no lo alcanza), asi que: se abre la ventana en
    blanco YA (sincronico, para que el bloqueador de popups de iPhone no la
    corte), se baja el PDF con fetch (que si lleva el token) y se lo muestra
    como blob. */
-async function abrirLicenciasPdf(){
-  const L=LICENCIA_ACTUAL;
+async function abrirLicenciasPdf(L=LICENCIA_ACTUAL){
   if(!L||!L.archivo){showToast('El documento de licencias todavía no se subió','');return;}
   const url=`/api/rabaquino/licencias/pdf?anio=${encodeURIComponent(L.anio)}&v=${encodeURIComponent(L.actualizado_at||Date.now())}`;
   const w=window.open('','_blank');
@@ -2026,7 +2070,8 @@ const LicPanel=(()=>{
     let d=mas(fd(t.hasta),1);
     const ts=(emp&&emp.tramos)||[];
     for(let i=0;i<400;i++){
-      if(d.getDay()===0){d=mas(d,1);continue;}
+      // Domingos y feriados en que la óptica no abre
+      if(d.getDay()===0||['1-1','5-1','7-18','8-25','12-25'].includes(`${d.getMonth()+1}-${d.getDate()}`)){d=mas(d,1);continue;}
       const k=iso(d),sig=ts.find(z=>z.desde<=k&&z.hasta>=k&&!esMedio(z.tipo));
       if(sig){d=mas(fd(sig.hasta),1);continue;}
       break;
