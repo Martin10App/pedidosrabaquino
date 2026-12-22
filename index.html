@@ -626,6 +626,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .price-card{display:flex;flex-direction:column;gap:3px;}
 .price-item{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.03);}
 .price-item:last-child{border-bottom:none;}
+.price-item .price-number{text-align:right;overflow-wrap:anywhere;margin-left:12px;}
 .price-item.total{padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:2px;}
 .price-label{font-size:11px;color:var(--text2);}
 .price-number{font-size:14px;font-family:var(--mono);color:var(--text);font-weight:600;}
@@ -4208,6 +4209,19 @@ function nvPresupuestoBPS(){
 }
 
 let _NV_ENVIANDO=false;
+/* Pago completo en un solo texto (22/12/2026). El metodo de la seña, BPS, ASSE y
+   FOCER se mandaban en campos que la base no tiene y el servidor los descartaba:
+   el saldo salia con el descuento hecho y sin explicar por que. */
+function nvPagoTxt(){
+  const v=id=>document.getElementById(id).value.trim();
+  const partes=[v('nv-forma-pago')];
+  if(/[1-9]/.test(v('nv-sena'))&&v('nv-metodo-sena'))partes.push('Seña: '+v('nv-metodo-sena'));
+  [['BPS','nv-bps'],['ASSE','nv-asse'],['FOCER','nv-focer']].forEach(([n,id])=>{
+    const m=parseFloat(v(id))||0;
+    if(m>0)partes.push(`${n} $ ${m.toLocaleString('es-UY')}`);
+  });
+  return partes.filter(Boolean).join(' · ');
+}
 async function nvEnviarPedido(){
   // Un solo envio por vez: con doble clic o internet lento se creaban dos
   // pedidos iguales.
@@ -4266,12 +4280,8 @@ async function nvEnviarPedido(){
     cuotas:document.getElementById('nv-cuotas').value,
     precio:document.getElementById('nv-precio').value,
     sena:document.getElementById('nv-sena').value,
-    metodo_sena:document.getElementById('nv-metodo-sena').value,
     saldo:document.getElementById('nv-saldo').value,
-    bps:document.getElementById('nv-bps').value,
-    asse:document.getElementById('nv-asse').value,
-    focer:document.getElementById('nv-focer').value,
-    forma_pago:document.getElementById('nv-forma-pago').value,
+    forma_pago:nvPagoTxt(),
     tipo_pedido:document.getElementById('nv-tipo').value,
     notas:document.getElementById('nv-notas').value.trim(),
     estado:document.getElementById('nv-estado-pedido').value||'pendiente',
