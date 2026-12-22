@@ -979,6 +979,16 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 .xp-sobre em{position:absolute;left:0;bottom:0;padding:3px 8px;background:rgba(11,13,18,.86);color:#fff;font-style:normal;font-size:12px;font-weight:800;}
 .xp-sobre.sbt-mf em{background:#ffd27a;color:#14181f;}
 .xp.con .xp-b.multi{background:var(--xf);border-color:var(--xc);color:#fff;}
+.xp-par{display:grid;grid-template-columns:repeat(2,132px);gap:10px;flex:none;}
+.xp-par .sb{box-shadow:0 0 0 2px var(--xc),0 6px 16px rgba(0,0,0,.35);}
+.xp-par .sb-top{font-size:18px;}.xp-par .sb-top.tres{font-size:14px;}
+.xp-par .sb-pie{background:var(--xf);color:#fff;text-align:center;}
+.xp-par .sb-hay{min-height:92px;padding:6px;}.xp-par .sb-hay.mal{border:2px solid var(--amber);color:var(--amber);font-weight:700;}
+.xp-tit b{color:var(--text);}
+.xp-entra .xp-par .sb{animation:xp-cae .5s cubic-bezier(.16,1,.3,1) .08s backwards;}
+.xp-entra .xp-par .sb+.sb{animation-delay:.2s;}
+.xp-entra .xp-par .sb-foto{overflow:hidden;}
+.xp-entra .xp-par .sb-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%);animation:xp-brillo .6s ease-out .55s;}
 .xp-entra .xp-sobre{animation:xp-cae .5s cubic-bezier(.16,1,.3,1) .08s backwards;}
 .xp-entra .xp-sobre::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%);animation:xp-brillo .6s ease-out .45s;}
 .xp-entra .xp-b{animation:xp-sale .3s cubic-bezier(.16,1,.3,1) .22s backwards;}
@@ -986,7 +996,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 @keyframes xp-cae{from{transform:translateY(-22px) rotate(-7deg) scale(1.12);opacity:0;}}
 @keyframes xp-brillo{to{transform:translateX(100%);}}
 @keyframes xp-sale{from{transform:translateX(-14px);opacity:0;}}
-@media(prefers-reduced-motion:reduce){.xp-entra *,.xp-entra .xp-sobre::after{animation:none!important;}}
+@media(prefers-reduced-motion:reduce){.xp-entra *,.xp-entra *::after{animation:none!important;}}
 .nv-xp{margin-top:10px;}.nv-xp .xp{margin:0;}
 .cristal-seleccionado[style*="none"]+.nv-xp{display:none;}
 .xp+.xp{margin-top:-6px;}
@@ -1009,6 +1019,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 .fx-item .xp{margin:12px 0 0;padding:11px 13px;}
 .fx-item .xp-b{font-size:16px;padding:5px 11px;}
 .fx-item .xp-sobre{flex-basis:104px;}
+.fx-item .xp-par{grid-template-columns:repeat(2,106px);gap:8px;}.fx-item .xp-par .sb-top{font-size:15px;padding:5px 6px 4px;}.fx-item .xp-par .sb-top.tres{font-size:12px;}
 .fx-xpok{display:flex;align-items:center;gap:11px;margin-top:12px;padding:12px 13px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-weight:700;line-height:1.35;color:var(--text);cursor:pointer;}
 .fx-xpok input{width:22px;height:22px;flex:0 0 auto;accent-color:#22C58B;}
 .fx-xpok:has(input:checked){border-color:var(--green);}
@@ -1016,6 +1027,18 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 #hoja-impresion .xp{border:2px solid #0f172a;background:#fff;border-radius:9px;padding:9px 12px;margin:0 0 8px;break-inside:avoid;}
 #hoja-impresion .xp-sobre{display:none;}
 #hoja-impresion .xp.con{display:block;}
+#hoja-impresion .xp.con:has(.xp-par){display:flex;flex-direction:row;align-items:center;gap:14px;}
+#hoja-impresion .xp-par{grid-template-columns:repeat(2,122px);gap:8px;}
+#hoja-impresion .xp-par .sb{border:2px solid #000;border-radius:5px;box-shadow:none;background:#fff;color:#000;}
+#hoja-impresion .xp-par .sb-top{font-size:18px;font-weight:900;padding:3px 6px 2px;}#hoja-impresion .xp-par .sb-top.tres{font-size:13px;}
+#hoja-impresion .xp-par .sb-top small{color:#000;font-size:10px;}
+#hoja-impresion .xp-par .sb-foto{aspect-ratio:2.5;}
+#hoja-impresion .xp-par .sb-foto em{background:#fff;color:#000;}
+#hoja-impresion .xp-par .sb-pie{background:#fff;color:#000;border-top:2px solid #000;padding:2px;font-weight:900;}
+#hoja-impresion .xp-par .sb-hay{min-height:0;border:2px dashed #000;color:#000;}
+#hoja-impresion .xp-tit b{color:#000;}
+#hoja-impresion .xp.con:has(.xp-par) .xp-b{font-size:19px;padding:5px 11px;}
+#hoja-impresion .xp.con:has(.xp-par) .xp-b.on{font-size:23px;}
 #hoja-impresion .xp.ojo{border-width:4px;}
 #hoja-impresion .xp-tit{font-size:11px;color:#0f172a;margin-bottom:6px;}
 #hoja-impresion .xp-b{border:3px solid #0f172a;color:#0f172a;background:#fff;font-size:21px;padding:6px 14px;font-weight:700;}
@@ -1024,7 +1047,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 #hoja-impresion .xp-det{font-size:13px;color:#0f172a;margin-top:7px;}
 #hoja-impresion .xp-det b,#hoja-impresion .xp-ojo{color:#000;}
 #hoja-impresion .xp-ojo{font-size:14px;font-weight:900;margin-top:6px;}
-@media(max-width:560px){.xp-b{font-size:17px;padding:6px 11px;}.xp.con{gap:12px;padding:12px;}.xp-sobre{flex-basis:104px;}.xp-sobre em{font-size:11px;padding:2px 6px;}}
+@media(max-width:560px){.xp-b{font-size:17px;padding:6px 11px;}.xp.con{gap:12px;padding:12px;}.xp-sobre{flex-basis:104px;}.xp-sobre em{font-size:11px;padding:2px 6px;}.xp.con:has(.xp-par){flex-direction:column;align-items:stretch;}.xp-par,.fx-item .xp-par{grid-template-columns:1fr 1fr;}}
 #hoja-impresion .print-armar-pasos span{color:#0f172a!important;}
 #hoja-impresion .print-fact{margin-bottom:8px;}
 .fx-item,.fx-item-txt,.fx-vista,.fx-body{min-width:0;}
@@ -2933,6 +2956,64 @@ function xpFrase(x){
   if(x.duda)return'El pedido no lo dice claro. Consultar con Óptica Roma antes de mandarlo.';
   return'';
 }
+/* Que graduacion lleva cada par XPLUS. Es la MISMA regla del programa
+   (_xplus_graduaciones en buscador_clientes_gui.py): multifocal = lejos + ADD;
+   monofocal = lo que diga el pedido; si no dice y hay varios pares, el primero
+   es de lejos y los otros de cerca; cerca sin cargar = lejos + ADD. Si se cambia
+   una, cambiar la otra. */
+function xpNum(v){
+  const t=String(v??'').trim().toUpperCase().replace(/\s+/g,'').replace(',','.');
+  if(!t||/^-+$|^—$/.test(t))return null;
+  if(/^(NEUTRO|PLANO|N|PL)$/.test(t))return 0;
+  if(!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t))return NaN;       // no se entiende: no se inventa
+  const n=parseFloat(t);return Math.abs(n)>=25&&!t.includes('.')?n/100:n;
+}
+function xpGrads(p,x){
+  const ojo=(d,o)=>({esf:xpNum(p[`${d}_${o}_esf`]),cil:xpNum(p[`${d}_${o}_cil`])}),lleno=g=>g.esf!==null||g.cil!==null;
+  const lej=[ojo('lej','od'),ojo('lej','oi')],cer=[ojo('cer','od'),ojo('cer','oi')],hayL=lej.some(lleno),hayC=cer.some(lleno),add=xpNum(p.add_val);
+  if(!hayL&&!hayC)return null;
+  const multi=x.foco==='multi';
+  let gs=lej,cerca=false,otra=false;
+  if(!multi){
+    const pares=[1,2,3].filter(n=>String(p['c'+n+'_tipo']||'').trim());
+    const dice=n=>{const t=['c'+n+'_tipo','c'+n+'_color','c'+n+'_trat','c'+n+'_material','numero_trabajo'+(n>1?n:'')].map(k=>p[k]||'').join(' ').toUpperCase(),l=/\bLEJOS\b/.test(t),c=/\bCERCA\b/.test(t);return l===c?'':l?'L':'C';};
+    const otros=[...new Set(pares.filter(n=>n!==x.n).map(dice).filter(Boolean))],mio=dice(x.n);
+    if(mio)cerca=mio==='C';
+    else if(pares.length===2&&otros.length===1)cerca=otros[0]==='L';
+    else if(pares.length>1)cerca=x.n!==1;
+    else{cerca=hayC;otra=hayC&&hayL;}
+    if(cerca&&hayC)gs=cer;
+    else if(cerca&&add)gs=lej.map(g=>lleno(g)?{esf:(g.esf||0)+add,cil:g.cil}:g);
+    else if(cerca&&hayL)otra=true;
+  }
+  const ojos=gs.map((g,i)=>{
+    if(!lleno(g))return null;
+    let esf=g.esf||0,cil=g.cil||0;
+    if(isNaN(esf)||isNaN(cil)||(multi&&!(add>0)))return{ojo:i?'L':'R',mal:multi&&!(add>0)?'Falta la ADD':'No se entiende'};
+    const gira=cil>0;if(gira){esf+=cil;cil=-cil;}              // los sobres vienen en cilindro negativo
+    return{ojo:i?'L':'R',esf:Math.round(esf*100)/100+0,cil:Math.round(cil*100)/100+0,add:multi?add:null,gira};
+  });
+  if(!ojos.some(Boolean))return null;
+  const notas=[];
+  if(x.extras.includes('MEDIO PAR')&&ojos.every(Boolean))notas.push('Es medio par: va un solo cristal, no los dos.');
+  if(ojos.some(o=>o&&o.gira))notas.push('El pedido vino con cilindro positivo: acá ya está pasado a negativo, como en los sobres.');
+  if(multi&&ojos.some(o=>o&&o.cil))notas.push('Lleva cilindro, y los sobres multifocales no traen. Consultar con Óptica Roma.');
+  if(otra)notas.push(hayC?'El pedido trae lejos y cerca, y no dice de cuál es. Si hay duda, consultar.':'Es para cerca, pero el pedido solo trae lejos. Consultar con Óptica Roma.');
+  return{ojos,notas,para:multi?'':cerca&&!(otra&&!hayC)?'cerca':'lejos'};
+}
+/* un sobre por ojo, con la graduacion escrita arriba como en el de verdad */
+function xpSobres(p,x){
+  if(!x.sobre)return{html:'',notas:[],para:''};
+  const cl=`sbt-${CRIS_FOTO[x.sobre]}${x.sobre==='XPLUS MULTI FOTO'?' sbt-mf':''}`,g=xpGrads(p,x);
+  if(!g)return{html:`<div class="xp-sobre ${cl}"><em>${CRIS_CORTO[x.sobre]}</em></div>`,notas:[],para:''};
+  const dato=(t,v)=>`<span><small>${t}</small>${_crisGrad(v)}</span>`;
+  return{notas:g.notas,para:g.para,html:`<div class="xp-par">${g.ojos.map((o,i)=>{
+    const lado=i?'Izquierdo':'Derecho';
+    if(!o)return`<div class="sb-hay">${lado}: sin graduación</div>`;
+    if(o.mal)return`<div class="sb-hay mal">${lado}: ${o.mal}</div>`;
+    return`<div class="sb ${cl}"><span class="sb-top${o.add&&o.cil?' tres':''}">${dato('ESF',o.esf)}${o.add?(o.cil?dato('CIL',o.cil):'')+dato('ADD',o.add):dato('CIL',o.cil)}</span><span class="sb-foto"><em>${CRIS_CORTO[x.sobre]}</em></span><span class="sb-pie">${lado}</span></div>`;
+  }).join('')}</div>`};
+}
 function xpClase(x){const f=CRIS_FOTO[x.sobre];return f?` con xpc-${f}`:'';}
 function xpCarteles(p){
   const xs=xpTodos(p);
@@ -2940,9 +3021,10 @@ function xpCarteles(p){
     const frase=xpFrase(x);
     // El AR solo no se muestra: los XPLUS ya lo traen. Blue block, dureza, etc. si.
     const det=[...x.extras,x.trat==='AR'?'':x.trat].filter(Boolean).map(esc).join(' · ');
-    return`<div class="xp${x.ojo?' ojo':''}${xpClase(x)}">${x.sobre?`<div class="xp-sobre sbt-${CRIS_FOTO[x.sobre]}${x.sobre==='XPLUS MULTI FOTO'?' sbt-mf':''}"><em>${CRIS_CORTO[x.sobre]}</em></div>`:''}<div class="xp-tx"><div class="xp-tit">Cristal XPLUS${xs.length>1?` · par ${x.n}`:''}</div>
+    const sb=xpSobres(p,x);
+    return`<div class="xp${x.ojo?' ojo':''}${xpClase(x)}">${sb.html}<div class="xp-tx"><div class="xp-tit">Cristal XPLUS${xs.length>1?` · par ${x.n}`:''}${sb.para?` · <b>para ${sb.para}</b>`:''}</div>
       <div class="xp-bloques"><span class="xp-b ${x.foco==='multi'?'on multi':x.foco==='duda'?'duda':''}">${xpFocoTxt(x)}</span><span class="xp-b ${x.color==='foto'?'on':x.color==='duda'?'duda':''}">${x.color==='foto'?XP_SOL:''}${esc(xpColorTxt(x))}</span></div>
-      ${det?`<div class="xp-det"><b>${det}</b></div>`:''}${frase?`<div class="xp-ojo">${frase}</div>`:''}</div></div>`;
+      ${det?`<div class="xp-det"><b>${det}</b></div>`:''}${frase?`<div class="xp-ojo">${frase}</div>`:''}${sb.notas.map(n=>`<div class="xp-ojo">${n}</div>`).join('')}</div></div>`;
   }).join('');
 }
 /* En la fila cerrada solo los que se salen de lo comun, para que resalten. */
