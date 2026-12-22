@@ -622,6 +622,14 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .arm-icon{font-size:16px;flex-shrink:0;}
 .arm-text{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--accent2);font-size:13px;font-family:var(--mono);}
 .arm-text:hover{color:var(--accent);}
+.arm-mini{display:block;width:100%;max-width:340px;margin-top:8px;padding:0;border:1px solid var(--border);border-radius:10px;background:#fff;overflow:hidden;cursor:zoom-in;}
+.arm-mini img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .2s ease-out;}
+/* las cuadradas tienen mucho blanco arriba y abajo; las demas y las de clip (dos piezas) van enteras */
+.arm-mini.entera img{aspect-ratio:auto;height:auto;max-height:340px;object-fit:contain;}
+.arm-mini:hover img{transform:scale(1.05);}
+.arm-mini:focus-visible{outline:2px solid #8fa6ff;outline-offset:2px;}
+.xp-entra .arm-mini{animation:xp-foto .35s ease-out .15s backwards;}
+@keyframes xp-foto{from{opacity:0;transform:translateY(10px);}}
 .det-divider{height:1px;background:var(--border);margin:12px 0;}
 .price-card{display:flex;flex-direction:column;gap:3px;}
 .price-item{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.03);}
@@ -3233,7 +3241,7 @@ function renderCard(p,conDetalle=false){
             <div class="det-subsection-title">CRISTALES</div>
             ${cristales}
           </div>
-          ${armCount?`<div class="det-subsection"><div class="det-subsection-title">ARMAZÓN${armCount>1?' ('+armCount+')':''}</div>${p.armazones?`<div class="arm-box"><span class="arm-icon">👓</span><span class="arm-text" onclick="event.stopPropagation();abrirFotoArmazon(${pid},'armazones')" title="Ver foto">${_armDisplay(p.armazones)}</span></div>`:''}${p.armazones2?`<div class="arm-box" style="margin-top:4px"><span class="arm-icon">👓</span><span class="arm-text" onclick="event.stopPropagation();abrirFotoArmazon(${pid},'armazones2')" title="Ver foto">${_armDisplay(p.armazones2)}</span></div>`:''}${p.armazones3?`<div class="arm-box" style="margin-top:4px"><span class="arm-icon">👓</span><span class="arm-text" onclick="event.stopPropagation();abrirFotoArmazon(${pid},'armazones3')" title="Ver foto">${_armDisplay(p.armazones3)}</span></div>`:''}</div>`:''}
+          ${armCount?`<div class="det-subsection"><div class="det-subsection-title">ARMAZÓN${armCount>1?' ('+armCount+')':''}</div>${p.armazones?`<div class="arm-box"><span class="arm-icon">👓</span><span class="arm-text" onclick="event.stopPropagation();abrirFotoArmazon(${pid},'armazones')" title="Ver foto">${_armDisplay(p.armazones)}</span></div>${armFoto(p,'armazones')}`:''}${p.armazones2?`<div class="arm-box" style="margin-top:4px"><span class="arm-icon">👓</span><span class="arm-text" onclick="event.stopPropagation();abrirFotoArmazon(${pid},'armazones2')" title="Ver foto">${_armDisplay(p.armazones2)}</span></div>${armFoto(p,'armazones2')}`:''}${p.armazones3?`<div class="arm-box" style="margin-top:4px"><span class="arm-icon">👓</span><span class="arm-text" onclick="event.stopPropagation();abrirFotoArmazon(${pid},'armazones3')" title="Ver foto">${_armDisplay(p.armazones3)}</span></div>${armFoto(p,'armazones3')}`:''}</div>`:''}
           <div class="det-divider"></div>
           <div class="det-subsection">
             <div class="det-subsection-title">💰 PRECIO</div>
@@ -4345,28 +4353,39 @@ function seleccionarArmazonNV(idx){
 }
 function limpiarArmazonNV(){NV_ARMAZON=null;document.getElementById('nv-arm-seleccionado').style.display='none';nv_autoPrice();}
 
+/* El armazon del pedido en el catalogo, solo si es EXACTAMENTE ese: antes se
+   tomaba el primero parecido y S92A mostraba la foto de S92. */
+function _armClave(t){return String(t||'').toUpperCase().replace(/\bCOL\.?\s*(?=\d)/g,'C').replace(/[\s\-]+/g,' ').trim();}
+function armBuscar(txt){
+  const m=String(txt||'').match(/^([^(]*)\(([^)]+)\)/),marca=_armClave(m?m[1]:''),k=_armClave(m?m[2]:txt).replace(/^SOL (?=\S)/,'');
+  if(!k)return null;
+  const con=ARMAZONES.filter(a=>a.imagen&&a.codigo),cod=a=>_armClave(a.codigo),todo=a=>_armClave(`${a.codigo} ${a.color||''}`);
+  const uno=l=>{                                   // si quedan dos fotos distintas, no se elige
+    if(l.length>1&&marca){const x=l.filter(a=>_armClave(a.marca)===marca);if(x.length)l=x;}
+    return l.length&&new Set(l.map(a=>a.imagen)).size===1?l[0]:null;
+  };
+  if(!m)return uno(con.filter(a=>_armClave(`${a.marca} ${a.codigo} ${a.color||''}`)===k));
+  const igual=con.filter(a=>todo(a)===k);if(igual.length)return uno(igual);
+  const solo=con.filter(a=>cod(a)===k);if(solo.length)return uno(solo);   // el pedido no dice el color
+  const cero=t=>t.replace(/ C0+(?=\d)/,' C'),c=con.filter(a=>cero(todo(a))===cero(k));if(c.length)return uno(c);   // C1 = C01
+  const mas=con.filter(a=>a.color&&k.startsWith(todo(a)+' ')),largo=Math.max(0,...mas.map(a=>todo(a).length));   // con algo escrito despues
+  return uno(mas.filter(a=>todo(a).length===largo));
+}
+function armNombre(a){return[a.marca,a.codigo,a.color].filter(Boolean).join(' ');}
+/* la foto chica (~20 KB) sola; la grande se baja recien al tocarla */
+function armFoto(p,campo){
+  const a=armBuscar(p[campo]);if(!a)return'';
+  const g=safeUrl(imgUrl(a.imagen)),ch=g.replace('/armazones/','/armazones/mini/')+'.webp';
+  return`<button type="button" class="arm-mini${/CLIP/i.test(a.marca)?' entera':''}" onclick="event.stopPropagation();abrirFotoArmazon(${jsId(p.id)},'${campo}')" title="Ver más grande"><img src="${esc(ch)}" alt="${esc(armNombre(a))}" loading="lazy" onload="const p=this.naturalWidth/this.naturalHeight;if(p<.95||p>1.05)this.parentElement.classList.add('entera')" data-g="${esc(g)}" onerror="if(this.dataset.g){this.src=this.dataset.g;this.dataset.g='';}else this.parentElement.remove()"></button>`;
+}
 function abrirFotoArmazon(id,campo){
   campo=campo||'armazones';
   const p=PEDIDOS.find(x=>x.id===id);
-  if(!p)return;
-  const txt=p[campo];
-  if(!txt)return;
+  if(!p||!p[campo])return;
   if(!ARMAZONES.length){showToast('Cargando catálogo, intentá de nuevo en un momento','ok');cargarArmazones();return;}
-  let arm=null;let tuveColor=false;
-  const m=txt.match(/\(([^)]+)\)/);
-  if(m){
-    const parenClean=m[1].replace(/\s+-\s+/g,' ').replace(/\s+/g,' ').trim().toUpperCase();
-    tuveColor=!!m[1].match(/[-]/);
-    arm=ARMAZONES.find(a=>{
-      const c=(a.codigo||'').toUpperCase();
-      const cl=(a.color||'').toUpperCase();
-      if(!c||!a.imagen)return false;
-      if(cl&&tuveColor)return parenClean.replace(/\s+/g,' ').includes((c+' '+cl).replace(/\s+/g,' '));
-      return parenClean.includes(c);
-    });
-  }
-  if(arm&&arm.imagen)abrirFoto(imgUrl(arm.imagen));
-  else showToast(tuveColor?'Sin foto para ese color':'Sin foto disponible','');
+  const a=armBuscar(p[campo]);
+  if(a)abrirFoto(imgUrl(a.imagen),armNombre(a));
+  else showToast('No hay foto exacta de ese armazón','');
 }
 
 function nvFormaPagoChanged(){
