@@ -734,55 +734,69 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .cris-tipo-item.active .cris-tipo-item-name{color:var(--text);font-weight:700;}
 .cris-tipo-item-stats{display:flex;gap:8px;font-size:11px;font-family:var(--mono);margin-top:4px;margin-left:24px;}
 .cris-main{overflow:hidden;}
-.cris-grid-scroll{max-height:68vh;overflow:auto;border:1px solid var(--border);border-radius:10px;}
-.cris-grid-table{border-collapse:collapse;font-size:14px;font-family:var(--mono);white-space:nowrap;}
-.cris-grid-table th{background:var(--surface);color:var(--text2);font-size:12px;font-weight:700;padding:9px 12px;text-align:center;border:1px solid var(--border);position:sticky;top:0;z-index:12;}
-.cris-grid-esf{background:var(--surface);color:var(--text2);font-size:14px;font-weight:700;padding:8px 14px;text-align:right;border:1px solid var(--border);white-space:nowrap;position:sticky;left:0;z-index:11;}
-.cris-grid-cell{padding:8px 10px;text-align:center;border:1px solid var(--border);min-width:56px;font-size:14px;cursor:default;transition:filter .1s;}
-.cris-grid-cell:not(.empty-cell):hover{filter:brightness(1.35);}
-.cris-grid-cell.ok{background:rgba(16,185,129,.13);}
-.cris-grid-cell.warn{background:rgba(245,158,11,.13);}
-.cris-grid-cell.no{background:rgba(239,68,68,.1);}
-.cris-grid-cell.empty-cell{color:var(--text3);}
-.cris-grid-table thead th:first-child{left:0;z-index:13;}
-.cris-hl{background:var(--accent)!important;color:#fff!important;}
-.cq{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:18px;}
-.cq-tit{font-size:16px;font-weight:800;margin-bottom:12px;}
-.cq-campos{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;}
-.cq-campos label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--text2);}
-.cq-campos select{min-width:140px;min-height:44px;background:var(--surface);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-family:var(--mono);font-size:16px;font-weight:700;padding:8px 10px;}
-.cq-campos .filter-btn{min-height:44px;}
-.cq-ayuda{margin-top:12px;font-size:13px;color:var(--text2);}
-.cq-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px;}
-.cq-r{text-align:left;font-family:var(--sans);border:1.5px solid var(--border);border-radius:11px;background:var(--surface);padding:11px 14px;cursor:pointer;color:var(--text);}
-.cq-r:hover{filter:brightness(1.2);}
-.cq-r span{display:block;font-size:13px;font-weight:600;color:var(--text2);}
-.cq-r b{display:block;font-size:18px;margin-top:2px;}
-.cq-r.ok{border-color:var(--green);}.cq-r.ok b{color:var(--green);}
-.cq-r.warn{border-color:var(--amber);}.cq-r.warn b{color:var(--amber);}
-.cq-r.no{border-color:var(--red);}.cq-r.no b{color:var(--red);}
-.cq-r.nada b{color:var(--text2);}
-.cris-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:stretch;}
-.cris-tab{font-family:var(--sans);text-align:left;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:9px 14px;color:var(--text2);cursor:pointer;min-height:44px;}
-.cris-tab span{display:block;font-size:14px;font-weight:700;}
-.cris-tab small{font-size:11.5px;}
-.cris-tab:hover{border-color:var(--border2);color:var(--text);}
-.cris-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
-.cris-tabs .btn-refresh{margin-left:auto;}
-.cris-ojo{display:inline-block;font-style:normal;font-weight:800;font-size:14px;width:18px;text-align:center;color:var(--red);}
-.cris-ojo.si{color:var(--green);}
-.cris-grid-cell.buscada{outline:3px solid #F8FAFC;outline-offset:-3px;}
-.cris-ley{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text2);align-items:center;}
-.cris-ley b{display:inline-block;min-width:26px;text-align:center;padding:2px 6px;border-radius:5px;border:1px solid var(--border);font-family:var(--mono);}
-.cris-ley .ok,.cris-grid-cell.ok{color:var(--green);}.cris-ley .warn,.cris-grid-cell.warn{color:var(--amber);}.cris-ley .no,.cris-grid-cell.no{color:var(--red);}
-.cris-grid-cell{font-weight:700;}
-@media(max-width:640px){
-  .cq{padding:14px;}.cq-campos{display:grid;grid-template-columns:1fr 1fr;}.cq-campos label:first-child{grid-column:1/-1;}.cq-campos select{min-width:0;width:100%;}.cq-campos .filter-btn{grid-column:1/-1;}
-  .cq-res{grid-template-columns:1fr;gap:8px;}.cq-r{display:flex;justify-content:space-between;align-items:center;gap:10px;}.cq-r b{font-size:15px;margin:0;text-align:right;}
-  .cris-tabs{display:grid;grid-template-columns:1fr 1fr;}.cris-tab{padding:8px 11px;}.cris-tab span{font-size:13px;}.cris-tabs .btn-refresh{margin:0;justify-content:center;}
-  .cris-grid-cell{min-width:48px;padding:9px 6px;}
+.sc{--sc-bg:#0b0d12;--sc-panel:#12151c;--sc-caja:#1b202a;--sc-borde:#2a303d;--sc-t:#f2f4f8;--sc-s:#98a1b1;--sc-azul:#294eff;
+  display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-areas:"arriba lado" "grilla lado";background:var(--sc-bg);color:var(--sc-t);border:1px solid var(--sc-borde);border-radius:12px;overflow:clip;font-family:"Segoe UI",system-ui,sans-serif;}
+.sc button{font-family:inherit;border:0;cursor:pointer;}
+.sc button:focus-visible,.sc input:focus-visible{outline:2px solid #8fa6ff;outline-offset:2px;}
+.sc-arriba{grid-area:arriba;padding:16px 18px 0;}
+.sc-fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.sc-fila+.sc-fila{margin-top:12px;}
+.sc-tipo{background:transparent;color:var(--sc-s);font-size:14px;font-weight:600;padding:0 15px;min-height:40px;}
+.sc-tipo:hover{background:var(--sc-caja);color:var(--sc-t);}
+.sc-tipo.on{background:var(--sc-azul);color:#fff;}
+.sc-ref{margin-left:auto;background:var(--sc-caja);color:var(--sc-t);font-size:13px;font-weight:600;padding:0 15px;min-height:40px;}
+.sc-ref:hover{background:#363a43;}
+.sc-ref.spinning{opacity:.55;}
+.sc-e2{--f:#143a2d;--l:#74e3b8;}.sc-e1{--f:#46361a;--l:#ffd27a;}.sc-e0{--f:#4a1d24;--l:#ff9a9a;}.sc-eR{--f:#171b24;--l:#8b95a8;}.sc-e3{--f:#372a5c;--l:#cbb5ff;}
+.sc-chip{background:var(--f);color:var(--l);font-size:13px;font-weight:600;padding:0 11px;min-height:32px;}
+.sc-chip b{margin-left:5px;font-weight:600;}
+.sc-chip.on{background:var(--l);color:var(--sc-bg);}
+.sc-busca{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--sc-s);}
+.sc-busca input{width:130px;height:36px;background:var(--sc-caja);border:1px solid var(--sc-borde);color:var(--sc-t);font:16px "Segoe UI",system-ui,sans-serif;padding:0 10px;border-radius:0;}
+.sc-grilla{grid-area:grilla;min-width:0;padding:10px 18px 16px;}
+.sc-scroll{max-height:66vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#33415c transparent;}
+.sc table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;}
+.sc th{position:sticky;top:0;z-index:2;background:var(--sc-bg);color:var(--sc-s);font-size:12.5px;font-weight:600;height:28px;padding:0;text-align:center;}
+.sc th small{display:block;font-size:12px;font-weight:400;color:var(--sc-t);white-space:nowrap;}
+.sc tr.ojos th{height:22px;}.sc tr.ojos+tr th{top:22px;}
+.sc .esf{position:sticky;left:0;z-index:1;width:58px;background:var(--sc-bg);color:var(--sc-s);font-size:12.5px;font-weight:600;text-align:right;padding-right:10px;}
+.sc th.esf{z-index:3;}
+.sc .cero{color:var(--sc-t);}
+.sc .guia{color:#8fa6ff;}
+.sc td.c{height:28px;padding:0;text-align:center;font-size:14.5px;font-weight:600;color:var(--l);background:var(--f);border:1px solid var(--sc-bg);cursor:pointer;}
+.sc td.c:hover{box-shadow:inset 0 0 0 1px #5b6b86;}
+.sc td.c.sel{box-shadow:inset 0 0 0 2px #fff;}
+.sc td.c.apagada{background:#10131a;color:#2f3644;}
+.sc .hueco{width:14px;}
+.sc-lado{grid-area:lado;background:var(--sc-panel);padding:18px;display:flex;flex-direction:column;min-height:0;}
+.sc-nom{font-size:21px;font-weight:600;line-height:1.2;}
+.sc-sub{font-size:13px;color:var(--sc-s);margin-top:3px;}
+.sc-otros{margin-top:12px;display:grid;gap:4px;}
+.sc-otro{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:var(--f,var(--sc-caja));color:var(--l,var(--sc-s));font-size:13px;font-weight:600;padding:0 11px;min-height:38px;}
+.sc-otro:hover{filter:brightness(1.25);}
+.sc-otro.on{box-shadow:inset 0 0 0 2px #fff;}
+.sc-falta-t{border-top:1px solid var(--sc-borde);margin-top:16px;padding-top:14px;font-size:14px;font-weight:600;}
+.sc-falta{margin-top:8px;max-height:44vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#33415c transparent;}
+.sc-falta button{display:flex;justify-content:space-between;width:100%;background:transparent;color:var(--sc-t);font-size:13.5px;font-weight:600;padding:0 8px;min-height:32px;align-items:center;}
+.sc-falta button:hover{background:var(--sc-caja);}
+.sc-falta i{font-style:normal;color:var(--l);}
+@media(max-width:560px){.sc-ref{font-size:0!important;width:44px;padding:0!important;}.sc-ref::before{content:"↻";font-size:20px;}}
+@media(max-width:900px){
+  .sc{grid-template-columns:minmax(0,1fr);grid-template-areas:"arriba" "grilla" "lado";}
+  .sc-arriba{padding:12px 12px 0;}.sc-grilla{padding:10px 12px 12px;}
+  .sc-tipo{padding:0 11px;min-height:44px;font-size:13.5px;}.sc-ref{min-height:44px;}
+  .sc-chip{min-height:38px;}
+  .sc-busca{margin-left:0;width:100%;justify-content:space-between;}.sc-busca input{flex:1;height:44px;}
+  .sc-scroll{max-height:60vh;}
+  .sc table{width:max-content;}.sc col.k{width:46px;}.sc td.c{height:36px;}
+  .sc-falta{max-height:none;}
+  /* lo elegido queda pegado abajo, a la vista mientras se toca la grilla */
+  .sc{grid-template-areas:"arriba" "grilla" "eleg" "lado";}
+  .sc-lado{display:contents;}
+  #sc-elegida{grid-area:eleg;position:sticky;bottom:0;z-index:5;background:var(--sc-panel);border-top:1px solid var(--sc-borde);padding:12px;}
+  .sc-nom{font-size:18px;}.sc-otros{margin-top:8px;}
+  .sc-falta-t{margin:0;padding:14px 12px 0;}.sc-falta{padding:0 4px 12px;}
 }
-.cris-hover-info{font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px;padding:9px 14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;}
 
 /* NUEVA VENTA */
 .venta-form{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
@@ -3927,11 +3941,13 @@ async function editarStockRab(id,val){
 }
 
 // ══ CRISTALES GRILLA ══
-/* Rehecha el 22/12/2026. Arriba se pregunta por una graduacion y contesta en
-   todos los tipos a la vez; abajo, la grilla del tipo elegido. Los tipos se
-   llaman igual que en el cartel de los pedidos (el nombre que viene de la base
-   trae roto el acento: "Fotocrom tico"). */
-let CRIS_Q={esf:'',cil:'',add:''};
+/* 22/12/2026: igual a la ventana "Stock de cristales" del programa
+   (stock_cristales_ui.py): mismos nombres, colores, filtros y numeros.
+   0 agotado, 1, 2, 3 o mas, y R = no hay en Roma pero hay en Rabaquino. */
+const CRIS_CORTO={'XPLUS BLANCO AR':'Blanco AR','XPLUS BLANCO BLUE':'Blue','XPLUS FOTO':'Foto','XPLUS MULTI BLANCO':'Multi blanco','XPLUS MULTI FOTO':'Multi foto'};
+const CRIS_LARGO={'XPLUS BLANCO AR':'Monofocal Blanco','XPLUS BLANCO BLUE':'Monofocal Blue Block','XPLUS FOTO':'Monofocal Fotocromático','XPLUS MULTI BLANCO':'Multifocal Blanco','XPLUS MULTI FOTO':'Multifocal Fotocromático'};
+const CRIS_EST={2:'Bien',1:'Queda uno',0:'Agotado',R:'En Rabaquino',3:'De más'};
+let CRIS_SEL=null,CRIS_FILTRO=null,CRIS_BUSCA='';
 let _CARGANDO_CRIS=false;
 async function cargarCristalesStock(){
   if(_CARGANDO_CRIS)return;
@@ -3951,126 +3967,127 @@ async function cargarCristalesStock(){
 }
 function _crisVal(v){const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)?null:Math.round(n*100)/100;}
 function _crisGrad(n){return n===0?'0.00':(n>0?'+':'')+n.toFixed(2);}
-function _crisEsMulti(c){return /MULTI/i.test(`${c.tipo||''} ${c.subtipo||''}`)||!!(c.ojo&&c.ojo!=='None');}
-function _crisOjo(c){return /^(L|OI|I)/i.test(String(c.ojo||''))?'OI':'OD';}
 function _crisCant(c){
-  if(!c||!c.disponible||c.disponible==='0'||c.disponible==='false')return 0;
-  const n=parseInt(c.cantidad??1,10);return isNaN(n)?1:Math.max(0,n);
+  const n=parseInt(c.cantidad??(c.disponible?1:0),10)||0;
+  if(n<0)return -1;
+  return !c.disponible||c.disponible==='0'||c.disponible==='false'?0:n;
 }
-function crisNombre(c){
-  const t=`${c.tipo||''} ${c.subtipo||''}`.toUpperCase();
-  if(!t.includes('XPLUS'))return String(c.subtipo||c.tipo||'SIN TIPO');
-  return `${/MULTI/.test(t)?'Multifocal':'Monofocal'} ${/FOTO/.test(t)?'Fotocromático':'Blanco'}${/BLUE/.test(t)?' Blue Block':''}`;
-}
+/* tipo → {multi, celdas: 'esf|col|ojo' → {esf,col,ojo,n}}, en el orden del programa */
 function _crisGrupos(){
   const m=new Map();
   CRISTALES_STOCK.forEach(c=>{
-    const k=crisNombre(c);
-    if(!m.has(k))m.set(k,{nombre:k,multi:_crisEsMulti(c),foto:/FOTO/i.test(c.tipo||''),blue:/BLUE/i.test(c.tipo||''),celdas:new Map(),hay:0,no:0});
-    const g=m.get(k),esf=_crisVal(c.esf),col=g.multi?_crisVal(c.add_val):(_crisVal(c.cil)??0);
+    const t=String(c.tipo||c.subtipo||'SIN TIPO').trim().toUpperCase();
+    if(!m.has(t))m.set(t,{tipo:t,corto:CRIS_CORTO[t]||t,largo:CRIS_LARGO[t]||t,multi:/MULTI/.test(t),celdas:new Map()});
+    const g=m.get(t),esf=_crisVal(c.esf),col=g.multi?_crisVal(c.add_val):(_crisVal(c.cil)??0);
     if(esf===null||col===null)return;
-    const kk=esf+'|'+col,cel=g.celdas.get(kk)||{esf,col};
-    const n=_crisCant(c);
-    if(g.multi)cel[_crisOjo(c)]=n;else cel.n=n;
-    g.celdas.set(kk,cel);
-    if(n>0)g.hay++;else g.no++;
+    const ojo=g.multi?(/^(L|OI|I)/i.test(String(c.ojo||''))?'L':'R'):'';
+    g.celdas.set(`${esf}|${col}|${ojo}`,{esf,col,ojo,n:_crisCant(c)});
   });
-  return [...m.values()].sort((a,b)=>(a.multi-b.multi)||(a.foto-b.foto)||(a.blue-b.blue)||a.nombre.localeCompare(b.nombre));
+  const o=Object.keys(CRIS_CORTO),p=t=>{const i=o.indexOf(t);return i<0?99:i;};
+  return [...m.values()].sort((a,b)=>p(a.tipo)-p(b.tipo));
 }
-/* clase y texto de una celda; se usa igual en la grilla y en la consulta */
-function _crisEstado(g,cel){
-  if(!cel)return{cls:'nada',txt:'Fuera de rango'};
-  if(!g.multi)return cel.n>1?{cls:'ok',txt:`Hay ${cel.n}`}:cel.n===1?{cls:'warn',txt:'Queda 1'}:{cls:'no',txt:'Agotado'};
-  const od=cel.OD||0,oi=cel.OI||0;
-  if(od&&oi)return{cls:'ok',txt:'Hay los dos ojos'};
-  if(!od&&!oi)return{cls:'no',txt:'Agotado en los dos ojos'};
-  return{cls:'warn',txt:`Falta el ${od?'izquierdo (OI)':'derecho (OD)'}`};
+function _crisEst(n,multi){return n<0?'R':n===0?'0':multi?(n===1?'2':'3'):String(Math.min(n,3));}
+function _crisDonde(c,multi){return multi?`${_crisGrad(c.esf)}  ADD ${_crisGrad(c.col)}`:`${_crisGrad(c.esf)}  ${_crisGrad(c.col)}`;}
+function _crisTipo(){const gs=_crisGrupos();return gs.find(g=>g.tipo===CRIS_TAB_ACTIVO)||gs[0];}
+function setCrisTab(t){CRIS_TAB_ACTIVO=t;CRIS_SEL=null;CRIS_FILTRO=null;CRIS_BUSCA='';renderCristalesStock();}
+function crisFiltrar(k){CRIS_FILTRO=CRIS_FILTRO===k?null:k;renderCristalesStock();}
+/* "2 -0,50", "250 -050" o "+1.25 2.50": igual que el buscador del programa */
+function _crisLeer(t,multi){
+  const ps=(t.match(/[+-]?\d+(?:[.,]\d+)?/g)||[]).slice(0,2);
+  if(!ps.length)return null;
+  const n=ps.map(p=>{const x=parseFloat(p.replace(',','.'));return Math.abs(x)>=25&&!/[.,]/.test(p)?x/100:x;});
+  if(n.length===2&&n[1])n[1]=multi?Math.abs(n[1]):-Math.abs(n[1]);
+  return{esf:n[0],col:n.length===2?n[1]:null,signo:/^\s*[+-]/.test(t)};
 }
-function setCrisTab(nombre){CRIS_TAB_ACTIVO=nombre;renderCristalesStock();}
-function crisConsulta(campo,v){
-  CRIS_Q[campo]=v;
-  // Con ADD es multifocal (el stock no tiene cilindro); con CIL, monofocal.
-  if(campo==='add'&&v)CRIS_Q.cil='';
-  if(campo==='cil'&&v)CRIS_Q.add='';
-  // La grilla de abajo acompaña: si se pregunta por un multifocal, muestra uno.
-  const gs=_crisGrupos(),multi=CRIS_Q.add!=='',act=gs.find(g=>g.nombre===CRIS_TAB_ACTIVO);
-  if(CRIS_Q.esf!==''&&(!act||act.multi!==multi))CRIS_TAB_ACTIVO=(gs.find(g=>g.multi===multi)||act||gs[0]).nombre;
-  renderCristalesStock();
+function crisBuscar(t){
+  CRIS_BUSCA=t;
+  const g=_crisTipo(),r=_crisLeer(t,g.multi);
+  let k=null;
+  if(r)for(const e of r.signo?[r.esf]:[r.esf,-r.esf]){
+    const f=[...g.celdas].filter(([,c])=>c.esf===e&&(r.col===null||c.col===r.col)).sort((a,b)=>(a[1].ojo==='L')-(b[1].ojo==='L')||Math.abs(a[1].col)-Math.abs(b[1].col))[0];
+    if(f){k=f[0];break;}
+  }
+  crisElegir(k,true);
+  const no=document.querySelector('.sc-sub');
+  if(r&&!k&&no)no.textContent='Esa graduación no está en la lista de este tipo.';
 }
-function crisLimpiar(){CRIS_Q={esf:'',cil:'',add:''};renderCristalesStock();}
-function crisVer(nombre){
-  CRIS_TAB_ACTIVO=nombre;renderCristalesStock();
-  document.querySelector('.cris-grid-cell.buscada')?.scrollIntoView({block:'center',inline:'center'});
+function crisElegir(k,ver){
+  CRIS_SEL=k;
+  document.querySelectorAll('.sc td.sel').forEach(x=>x.classList.remove('sel'));
+  const td=k&&document.querySelector(`.sc td[data-k="${k}"]`);
+  if(td){td.classList.add('sel');if(ver)_crisCentrar(td);}
+  _crisGuia(td);
+  document.getElementById('sc-elegida').innerHTML=_crisElegida(_crisTipo());
 }
-function _crisRespuesta(grupos){
-  if(CRIS_Q.esf==='')return'<div class="cq-ayuda">Elegí el esférico. Para monofocal sumá el cilindro; para multifocal, la adición.</div>';
-  const esf=+CRIS_Q.esf,multi=CRIS_Q.add!=='',col=multi?+CRIS_Q.add:+(CRIS_Q.cil||0);
-  return'<div class="cq-res">'+grupos.filter(g=>g.multi===multi).map(g=>{
-    const e=_crisEstado(g,g.celdas.get(esf+'|'+col));
-    return`<button type="button" class="cq-r ${e.cls}" onclick="crisVer('${jsq(g.nombre)}')"><span>${esc(g.nombre)}</span><b>${esc(e.txt)}</b></button>`;
-  }).join('')+'</div>';
+/* de un tipo a otro, en la misma graduacion */
+function crisIr(t,k){CRIS_TAB_ACTIVO=t;CRIS_FILTRO=null;CRIS_BUSCA='';CRIS_SEL=k;renderCristalesStock();const td=document.querySelector('.sc td.sel');if(td)_crisCentrar(td);}
+/* mueve solo la grilla, nunca la pagina */
+function _crisCentrar(td){
+  const s=document.getElementById('sc-scroll'),a=td.getBoundingClientRect(),b=s.getBoundingClientRect();
+  if(a.top<b.top+56||a.bottom>b.bottom-8)s.scrollTop+=a.top-b.top-b.height/2;
+  if(a.left<b.left+64||a.right>b.right-8)s.scrollLeft+=a.left-b.left-b.width/2;
 }
-function crisMarcar(td){
-  document.querySelectorAll('.cris-hl').forEach(el=>el.classList.remove('cris-hl'));
-  const inf=document.getElementById('cris-hover-info');
-  if(!td){if(inf)inf.textContent=inf.dataset.ayuda;return;}
-  const tr=td.parentElement;
-  tr.firstElementChild.classList.add('cris-hl');
-  td.closest('table').tHead.rows[0].cells[td.cellIndex].classList.add('cris-hl');
-  if(inf)inf.textContent=td.dataset.txt;
+function _crisGuia(td){
+  document.querySelectorAll('.sc .guia').forEach(x=>x.classList.remove('guia'));
+  if(!td)return;
+  td.parentElement.firstElementChild.classList.add('guia');
+  [...td.closest('table').tHead.rows].pop().cells[td.cellIndex].classList.add('guia');
+}
+function _crisElegida(g){
+  const c=CRIS_SEL&&g.celdas.get(CRIS_SEL);
+  if(!c)return`<div class="sc-nom">${esc(g.corto)}</div><div class="sc-sub">${esc(g.largo)}. Tocá una graduación para ver si hay en los otros tipos.</div>`;
+  const ojo={R:'derecho',L:'izquierdo'}[c.ojo];
+  const fila=x=>{
+    const y=x.celdas.get(CRIS_SEL),e=y?_crisEst(y.n,x.multi):'';
+    const t=!y?'No viene':y.n<0?'En Rabaquino':y.n===0?'Agotado':`Hay ${y.n}`;
+    return y?`<button type="button" class="sc-otro sc-e${e}${x.tipo===g.tipo?' on':''}" onclick="crisIr('${jsq(x.tipo)}','${jsq(CRIS_SEL)}')"><span>${esc(x.largo)}</span><span>${t}</span></button>`
+      :`<div class="sc-otro"><span>${esc(x.largo)}</span><span>${t}</span></div>`;
+  };
+  return`<div class="sc-nom">${_crisDonde(c,g.multi)}</div><div class="sc-sub">${ojo?`Ojo ${ojo}`:'ESF y CIL'}</div><div class="sc-otros">${_crisGrupos().filter(x=>x.multi===g.multi).map(fila).join('')}</div>`;
 }
 function renderCristalesStock(){
   const list=document.getElementById('cris-list');
   if(!CRISTALES_STOCK.length){list.innerHTML='<div class="empty"><div class="empty-icon">🔍</div><h3>No hay stock de cristales cargado</h3><button class="filter-btn" style="margin-top:14px" onclick="cargarCristalesStock()">Probar de nuevo</button></div>';return;}
-  const grupos=_crisGrupos();
-  const g=grupos.find(x=>x.nombre===CRIS_TAB_ACTIVO)||grupos[0];
-  CRIS_TAB_ACTIVO=g.nombre;
-  const num=(a,b)=>a-b,unicos=xs=>[...new Set(xs)].sort(num);
-  const todas=m=>grupos.filter(x=>m===undefined||x.multi===m).flatMap(x=>[...x.celdas.values()]);
-  const ops=(vals,sel,vacio)=>`<option value="">${vacio}</option>`+vals.map(v=>`<option value="${v}"${sel!==''&&+sel===v?' selected':''}>${_crisGrad(v)}</option>`).join('');
-  const celdas=[...g.celdas.values()];
-  const esfV=unicos(celdas.map(c=>c.esf));
-  // El cilindro va de 0 para arriba: lo mas pedido queda primero a la vista.
-  const colV=g.multi?unicos(celdas.map(c=>c.col)):unicos(celdas.map(c=>c.col)).reverse();
-  const qMulti=CRIS_Q.add!=='',qCol=qMulti?+CRIS_Q.add:+(CRIS_Q.cil||0);
-  const eje=g.multi?'ADD':'CIL';
-  const celda=(esf,col)=>{
-    const cel=g.celdas.get(esf+'|'+col),e=_crisEstado(g,cel);
-    const busc=CRIS_Q.esf!==''&&g.multi===qMulti&&+CRIS_Q.esf===esf&&qCol===col?' buscada':'';
-    const txt=`ESF ${_crisGrad(esf)} · ${eje} ${_crisGrad(col)}: ${e.txt}`;
-    const ojo=n=>n?'<i class="cris-ojo si">✓</i>':'<i class="cris-ojo">✗</i>';
-    const dentro=!cel?'':g.multi?ojo(cel.OD)+ojo(cel.OI):cel.n;
-    return`<td class="cris-grid-cell ${cel?e.cls:'empty-cell'}${busc}" data-txt="${esc(txt)}">${dentro}</td>`;
+  const grupos=_crisGrupos(),g=grupos.find(x=>x.tipo===CRIS_TAB_ACTIVO)||grupos[0];
+  CRIS_TAB_ACTIVO=g.tipo;
+  if(CRIS_SEL&&!g.celdas.has(CRIS_SEL))CRIS_SEL=null;
+  const cs=[...g.celdas.values()],unicos=xs=>[...new Set(xs)];
+  const esfs=unicos(cs.map(c=>c.esf)).sort((a,b)=>a-b),cols=unicos(cs.map(c=>c.col)).sort((a,b)=>Math.abs(a)-Math.abs(b));
+  const n={};cs.forEach(c=>{const e=_crisEst(c.n,g.multi);n[e]=(n[e]||0)+1;});
+  const celda=(e,col,ojo)=>{
+    const k=`${e}|${col}|${ojo}`,c=g.celdas.get(k);
+    if(!c)return'<td></td>';
+    const x=_crisEst(c.n,g.multi);
+    return`<td class="c sc-e${x}${CRIS_FILTRO&&CRIS_FILTRO!==x?' apagada':''}${k===CRIS_SEL?' sel':''}" data-k="${k}">${c.n<0?'R':c.n}</td>`;
   };
-  const viejo=document.getElementById('cris-scroll');
-  const pos=viejo&&viejo.dataset.g===g.nombre?[viejo.scrollLeft,viejo.scrollTop]:null;
-  const ayuda=matchMedia('(hover:none)').matches?'Tocá una celda para ver la graduación':'Pasá el mouse por una celda para ver la graduación';
-  list.innerHTML=`
-    <div class="cq">
-      <div class="cq-tit">¿Hay este cristal?</div>
-      <div class="cq-campos">
-        <label>ESF<select onchange="crisConsulta('esf',this.value)">${ops(unicos(todas().map(c=>c.esf)),CRIS_Q.esf,'Elegir')}</select></label>
-        <label>CIL<select onchange="crisConsulta('cil',this.value)">${ops(unicos(todas(false).map(c=>c.col)).reverse(),CRIS_Q.cil,'Sin cilindro')}</select></label>
-        <label>ADD (multifocal)<select onchange="crisConsulta('add',this.value)">${ops(unicos(todas(true).map(c=>c.col)),CRIS_Q.add,'Sin adición')}</select></label>
-        ${CRIS_Q.esf!==''||CRIS_Q.cil!==''||CRIS_Q.add!==''?'<button type="button" class="filter-btn" onclick="crisLimpiar()">Limpiar</button>':''}
-      </div>
-      ${_crisRespuesta(grupos)}
+  const ths=cols.map(c=>`<th>${_crisGrad(c)}</th>`).join('');
+  const cab=g.multi?`<tr class="ojos"><th class="esf"></th><th colspan="${cols.length}"><small>Ojo derecho, ADD</small></th><th class="hueco"></th><th colspan="${cols.length}"><small>Ojo izquierdo, ADD</small></th></tr><tr><th class="esf">ESF</th>${ths}<th class="hueco"></th>${ths}</tr>`
+    :`<tr><th class="esf">ESF</th>${ths}</tr>`;
+  const cuerpo=esfs.map(e=>`<tr data-esf="${e}"><td class="esf${e===0?' cero':''}">${_crisGrad(e)}</td>${g.multi?cols.map(c=>celda(e,c,'R')).join('')+'<td class="hueco"></td>'+cols.map(c=>celda(e,c,'L')).join(''):cols.map(c=>celda(e,c,'')).join('')}</tr>`).join('');
+  const anchos='<colgroup><col style="width:58px">'+(g.multi?cols.map(()=>'<col class="k">').join('')+'<col style="width:14px">'+cols.map(()=>'<col class="k">').join(''):cols.map(()=>'<col class="k">').join(''))+'</colgroup>';
+  const faltan=[...g.celdas].filter(([,c])=>['0','1'].includes(_crisEst(c.n,g.multi))).sort((a,b)=>a[1].n-b[1].n||a[1].esf-b[1].esf||a[1].col-b[1].col||(a[1].ojo==='L')-(b[1].ojo==='L'));
+  const viejo=document.getElementById('sc-scroll'),pos=viejo&&viejo.dataset.g===g.tipo?[viejo.scrollLeft,viejo.scrollTop]:null;
+  list.innerHTML=`<div class="sc">
+    <div class="sc-arriba">
+      <div class="sc-fila">${grupos.map(x=>`<button type="button" class="sc-tipo${x===g?' on':''}" aria-pressed="${x===g}" onclick="setCrisTab('${jsq(x.tipo)}')">${esc(x.corto)}</button>`).join('')}<button type="button" class="sc-ref" id="btn-refresh-cris" onclick="cargarCristalesStock()">Refrescar</button></div>
+      <div class="sc-fila">${['2','1','0','R','3'].filter(k=>n[k]||CRIS_FILTRO===k).map(k=>`<button type="button" class="sc-chip sc-e${k}${CRIS_FILTRO===k?' on':''}" aria-pressed="${CRIS_FILTRO===k}" onclick="crisFiltrar('${k}')">${CRIS_EST[k]}<b>${n[k]||0}</b></button>`).join('')}
+        <label class="sc-busca">Buscar ESF ${g.multi?'ADD':'CIL'}<input id="sc-busca" autocomplete="off" placeholder="${g.multi?'1.25 2.50':'-2 -0.50'}" value="${esc(CRIS_BUSCA)}" oninput="crisBuscar(this.value)"></label></div>
     </div>
-    <div class="cris-tabs">${grupos.map(x=>`<button type="button" class="cris-tab${x===g?' active':''}" aria-pressed="${x===g}" onclick="setCrisTab('${jsq(x.nombre)}')"><span>${esc(x.nombre)}</span><small>${x.no?`${x.no} agotados`:'Completo'}</small></button>`).join('')}
-      <button class="btn-refresh" id="btn-refresh-cris" onclick="cargarCristalesStock()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Refrescar</button></div>
-    <div class="cris-hover-info" id="cris-hover-info" aria-live="polite" data-ayuda="${ayuda}">${ayuda}</div>
-    <div class="cris-grid-scroll" id="cris-scroll" data-g="${esc(g.nombre)}"><table class="cris-grid-table"><thead><tr><th>ESF \\ ${eje}</th>${colV.map(c=>`<th>${_crisGrad(c)}${g.multi?'<br><small>OD OI</small>':''}</th>`).join('')}</tr></thead><tbody>${esfV.map(e=>`<tr data-esf="${e}"><td class="cris-grid-esf">${_crisGrad(e)}</td>${colV.map(c=>celda(e,c)).join('')}</tr>`).join('')}</tbody></table></div>
-    <div class="cris-ley">${g.multi?'<span><i class="cris-ojo si">✓</i> Hay</span><span><i class="cris-ojo">✗</i> Agotado</span><span>Primero el derecho (OD), después el izquierdo (OI)</span>':'<span><b class="ok">2</b> Hay</span><span><b class="warn">1</b> Queda uno</span><span><b class="no">0</b> Agotado</span>'}<span><b class="nada">&nbsp;</b> Fuera de rango</span></div>`;
-  const sc=document.getElementById('cris-scroll');
-  if(pos){sc.scrollLeft=pos[0];sc.scrollTop=pos[1];}
-  else{const cero=sc.querySelector('tr[data-esf="0"]');if(cero)sc.scrollTop=Math.max(0,cero.offsetTop-sc.clientHeight/2);}
+    <div class="sc-grilla"><div class="sc-scroll" id="sc-scroll" data-g="${esc(g.tipo)}"><table>${anchos}<thead>${cab}</thead><tbody>${cuerpo}</tbody></table></div></div>
+    <div class="sc-lado"><div id="sc-elegida" aria-live="polite">${_crisElegida(g)}</div>
+      <div class="sc-falta-t">Falta reponer&nbsp; ${faltan.length}</div>
+      <div class="sc-falta">${faltan.map(([k,c])=>`<button type="button" class="sc-e${_crisEst(c.n,g.multi)}" onclick="crisElegir('${k}',true)"><span>${_crisDonde(c,g.multi)}${g.multi?(c.ojo==='R'?'  der.':'  izq.'):''}</span><i>${c.n?'queda 1':'no hay'}</i></button>`).join('')||'<div class="sc-sub">No falta nada.</div>'}</div></div>
+  </div>`;
+  const s=document.getElementById('sc-scroll');
+  if(pos){s.scrollLeft=pos[0];s.scrollTop=pos[1];}
+  else{const z=s.querySelector('tr[data-esf="0"]');if(z)s.scrollTop=Math.max(0,z.offsetTop-s.clientHeight/2);}
+  _crisGuia(s.querySelector('td.sel'));
 }
 (function(){
-  const l=document.getElementById('cris-list');
-  const cel=e=>e.target.closest&&e.target.closest('.cris-grid-cell');
-  l.addEventListener('mouseover',e=>{const c=cel(e);if(c)crisMarcar(c);});
-  l.addEventListener('click',e=>{const c=cel(e);if(c)crisMarcar(c);});
-  l.addEventListener('mouseleave',()=>{if(!matchMedia('(hover:none)').matches)crisMarcar(null);});
+  const l=document.getElementById('cris-list'),cel=e=>e.target.closest&&e.target.closest('.sc td.c');
+  l.addEventListener('mouseover',e=>{const c=cel(e);if(c)_crisGuia(c);});
+  l.addEventListener('mouseleave',()=>_crisGuia(l.querySelector('td.sel')));
+  l.addEventListener('click',e=>{const c=cel(e);if(c)crisElegir(c.dataset.k);});
 })();
 
 // ══ NUEVA VENTA ══
