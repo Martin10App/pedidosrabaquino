@@ -812,20 +812,14 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 .empty h3{font-size:17px;font-weight:600;margin-bottom:7px;color:var(--text);}
 .empty p{font-size:13px;}
 
-/* PRINT */
-.print-only{display:none;}
-@media print{
-  @page{size:A4 portrait;margin:10mm;}
-  body{background:#fff!important;color:#000!important;}
-  body::before{display:none!important;}
-  .topbar,.nav-row,.filters-row,.stats-bar,.det-actions,.buscador-wrap,.notif-banner,.lic-banner,.pwa-banner,.problema-banner,.armar-banner,.armar-panel,#toast,#login-screen,#foto-modal,.pedido-arrow{display:none!important;}
-  #app,.main,#vista-pedidos,.pedidos-list,.pedidos-year,.day-group{display:block!important;max-width:none!important;padding:0!important;margin:0!important;}
-  body.printing-pedido .pedido-card:not(.print-target),.year-header,.month-archive-header,.day-header{display:none!important;}
-  .pedido-card{border:1px solid #cbd5e1!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important;break-inside:avoid;margin:0!important;opacity:1!important;}
-  .pedido-detalle{display:block!important;border-top:0!important;padding:8px!important;}
-  .det-grid{display:none!important;}
-  .print-only{display:block!important;}
-
+/* PRINT (22/12/2026). La hoja se arma aparte, en #hoja-impresion, y al imprimir
+   se muestra SOLO eso. Antes se imprimia la tarjeta de la pantalla con la hoja
+   adentro: la facturacion y el aviso salian dos veces y pasaba a una 2a hoja.
+   Los estilos van fuera de @media print para poder medir el alto antes. */
+#hoja-impresion{display:none;}
+#hoja-impresion.midiendo{display:block;position:absolute;left:-9999px;top:0;width:190mm;visibility:hidden;}
+#hoja-impresion{background:#fff;color:#0f172a;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+#hoja-impresion *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   /* ENCABEZADO SUCURSAL - MUY DESTACADO */
   .print-sucursal-banner{display:block!important;background:#0f172a;color:#fff;padding:12px 18px;margin-bottom:10px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;}
   .print-sucursal-nombre{font-size:18px;font-weight:900;letter-spacing:.05em;}
@@ -872,8 +866,57 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
   .print-tag{padding:2px 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:8px!important;font-weight:700!important;}
   .print-frame-box{margin-top:5px;border:1px solid #cbd5e1;border-radius:7px;padding:5px 7px;background:#fff;}
   .print-frame-name{font-size:11px!important;font-weight:800!important;color:#0f172a!important;}
-  .print-only{display:block!important;}
+.hoja-aviso{border:2px solid #0f172a!important;}
+.hoja-garantia{border:3px solid #b91c1c;color:#b91c1c;border-radius:8px;padding:5px 12px;margin-bottom:8px;font-size:16px;font-weight:900;letter-spacing:.08em;text-align:center;}
+@media print{
+  @page{size:A4 portrait;margin:10mm;}
+  html,body{background:#fff!important;color:#000!important;}
+  body::before{display:none!important;}
+  .topbar,.nav-row,.filters-row,.stats-bar,.det-actions,.buscador-wrap,.notif-banner,.lic-banner,.pwa-banner,.problema-banner,.armar-banner,#toast,#login-screen,#foto-modal,.pedido-arrow{display:none!important;}
+  body.printing-pedido>*:not(#hoja-impresion){display:none!important;}
+  body.printing-pedido{margin:0!important;padding:0!important;min-height:0!important;}
+  body.printing-pedido>#hoja-impresion{display:block!important;}
 }
+
+/* CARTEL DE CRISTAL XPLUS (22/12/2026). Relleno = ojo, no es el comun
+   (multifocal, fotocromatico). Contorno = lo de siempre (monofocal, blanco).
+   En papel es negro lleno contra contorno: se distingue sin color. */
+.xp{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:14px 16px;margin-bottom:16px;}
+.xp.ojo{border:2px solid #F8FAFC;}
+.xp+.xp{margin-top:-6px;}
+.xp-tit{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;}
+.xp-bloques{display:flex;flex-wrap:wrap;gap:8px;}
+.xp-b{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--border);border-radius:9px;padding:7px 14px;font-size:20px;line-height:1.15;font-weight:800;color:var(--text2);}
+.xp-b svg{width:20px;height:20px;flex:0 0 auto;}
+.xp-b.on{background:#F8FAFC;border-color:#F8FAFC;color:#0B1422;font-weight:900;}
+.xp-b.duda{background:var(--amber);border-color:var(--amber);color:#211704;font-weight:900;}
+.xp-det{font-size:13px;font-weight:600;color:var(--text2);margin-top:9px;}
+.xp-det b{color:var(--text);}
+.xp-ojo{font-size:14px;font-weight:700;color:var(--text);margin-top:8px;line-height:1.4;}
+.xp-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:6px;background:#F8FAFC;color:#0B1422!important;font-size:12px;font-weight:900;}
+.xp-chip.duda{background:var(--amber);color:#211704!important;}
+.xp-chip svg{width:13px;height:13px;}
+.fx-item .xp{margin:12px 0 0;padding:11px 13px;}
+.fx-item .xp-b{font-size:16px;padding:5px 11px;}
+.fx-xpok{display:flex;align-items:center;gap:11px;margin-top:12px;padding:12px 13px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-weight:700;line-height:1.35;color:var(--text);cursor:pointer;}
+.fx-xpok input{width:22px;height:22px;flex:0 0 auto;accent-color:#22C58B;}
+.fx-xpok:has(input:checked){border-color:var(--green);}
+.fx-xpok.error{border-color:var(--red);}
+#hoja-impresion .xp{border:2px solid #0f172a;background:#fff;border-radius:9px;padding:9px 12px;margin:0 0 8px;break-inside:avoid;}
+#hoja-impresion .xp.ojo{border-width:4px;}
+#hoja-impresion .xp-tit{font-size:11px;color:#0f172a;margin-bottom:6px;}
+#hoja-impresion .xp-b{border:3px solid #0f172a;color:#0f172a;background:#fff;font-size:21px;padding:6px 14px;font-weight:700;}
+#hoja-impresion .xp-b.on,#hoja-impresion .xp-b.duda{background:#000;border-color:#000;color:#fff;font-size:27px;font-weight:900;}
+#hoja-impresion .xp-b svg{width:24px;height:24px;}
+#hoja-impresion .xp-det{font-size:13px;color:#0f172a;margin-top:7px;}
+#hoja-impresion .xp-det b,#hoja-impresion .xp-ojo{color:#000;}
+#hoja-impresion .xp-ojo{font-size:14px;font-weight:900;margin-top:6px;}
+@media(max-width:560px){.xp-b{font-size:17px;padding:6px 11px;}}
+#hoja-impresion .print-armar-pasos span{color:#0f172a!important;}
+#hoja-impresion .print-fact{margin-bottom:8px;}
+.fx-item,.fx-item-txt,.fx-vista,.fx-body{min-width:0;}
+.fx-item-desc,.fact-linea-desc{white-space:normal;overflow-wrap:anywhere;}
+.notif-banner .notif-cta,.problema-banner .problema-cta{flex:0 0 auto;}
 
 /* RESPONSIVE */
 @media(max-width:900px){
@@ -2462,8 +2505,8 @@ function armarPasos(p){
   [1,2,3].forEach(n=>{
     const t=String(p['c'+n+'_tipo']||'');
     if(!t.toUpperCase().includes('XPLUS'))return;
-    const det=[p['c'+n+'_color'],p['c'+n+'_trat']].filter(Boolean).map(esc).join(' · ');
-    pasos.push(`Cristales <b>${esc(t)}${det?' · '+det:''}</b>`);
+    const det=[p['c'+n+'_material'],p['c'+n+'_color'],p['c'+n+'_trat']].filter(Boolean).map(esc).join(' · ');
+    pasos.push(`Cristales <b>${esc(xpNombre(p,n)||t)}${det?' · '+det:''}</b>`);
   });
   // Para armar, Rabaquino solo necesita la distancia (confirmado por Martin 04/11).
   pasos.push(`Centrar a DIP <b>${esc(p.dist_od||'—')} / ${esc(p.dist_oi||'—')}</b>`);
@@ -2647,7 +2690,8 @@ function renderPedidos(){
   else if(FILTRO==='pendiente')filtered=filtered.filter(p=>p.estado!=='procesado');
   else if(FILTRO!=='todos')filtered=filtered.filter(p=>p.estado===FILTRO);
   if(BUSQUEDA){
-    filtered=filtered.filter(p=>{const b=BUSQUEDA;return(p.cliente||'').toLowerCase().includes(b)||(p.cedula||'').toLowerCase().includes(b)||(p.numero_trabajo||'').toLowerCase().includes(b)||(p.numero_trabajo2||'').toLowerCase().includes(b)||(p.numero_trabajo3||'').toLowerCase().includes(b)||(p.numero_boleta||'').toLowerCase().includes(b)||(p.proc_cristal_boleta||'').toLowerCase().includes(b)||(p.proc_armazon_boleta||'').toLowerCase().includes(b)||(p.proc_armazon2_boleta||'').toLowerCase().includes(b)||(p.proc_armazon3_boleta||'').toLowerCase().includes(b)||(p.proc_cristal_nota||'').toLowerCase().includes(b)||(p.proc_armazon_nota||'').toLowerCase().includes(b)||(p.proc_armazon2_nota||'').toLowerCase().includes(b)||(p.proc_armazon3_nota||'').toLowerCase().includes(b)||(p.notas||'').toLowerCase().includes(b)||(p.c1_tipo||'').toLowerCase().includes(b)||(p.c2_tipo||'').toLowerCase().includes(b)||(p.c3_tipo||'').toLowerCase().includes(b)||(p.armazones||'').toLowerCase().includes(b)||(p.armazones2||'').toLowerCase().includes(b)||(p.armazones3||'').toLowerCase().includes(b)||(p.medico||'').toLowerCase().includes(b)||(p.tipo_pedido||'').toLowerCase().includes(b)||(p.sucursal||'').toLowerCase().includes(b);});
+    const bSin=BUSQUEDA.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    filtered=filtered.filter(p=>{const b=BUSQUEDA;return(p.cliente||'').toLowerCase().includes(b)||(p.cedula||'').toLowerCase().includes(b)||(p.numero_trabajo||'').toLowerCase().includes(b)||(p.numero_trabajo2||'').toLowerCase().includes(b)||(p.numero_trabajo3||'').toLowerCase().includes(b)||(p.numero_boleta||'').toLowerCase().includes(b)||(p.proc_cristal_boleta||'').toLowerCase().includes(b)||(p.proc_armazon_boleta||'').toLowerCase().includes(b)||(p.proc_armazon2_boleta||'').toLowerCase().includes(b)||(p.proc_armazon3_boleta||'').toLowerCase().includes(b)||(p.proc_cristal_nota||'').toLowerCase().includes(b)||(p.proc_armazon_nota||'').toLowerCase().includes(b)||(p.proc_armazon2_nota||'').toLowerCase().includes(b)||(p.proc_armazon3_nota||'').toLowerCase().includes(b)||(p.notas||'').toLowerCase().includes(b)||(p.c1_tipo||'').toLowerCase().includes(b)||(p.c2_tipo||'').toLowerCase().includes(b)||(p.c3_tipo||'').toLowerCase().includes(b)||(p.armazones||'').toLowerCase().includes(b)||(p.armazones2||'').toLowerCase().includes(b)||(p.armazones3||'').toLowerCase().includes(b)||(p.medico||'').toLowerCase().includes(b)||(p.tipo_pedido||'').toLowerCase().includes(b)||(p.sucursal||'').toLowerCase().includes(b)||xpTodos(p).some(x=>xpNombre(p,x.n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(bSin));});
     const t=document.getElementById('titulo-lista');if(t)t.textContent=`Pedidos (${filtered.length} resultados)`;
     // Una busqueda amplia ("ro", "xplus") coincide con cientos de pedidos: se
     // muestran los mas nuevos de a tandas y un boton trae la siguiente.
@@ -2697,7 +2741,7 @@ function renderPedidos(){
   if(_busqResto>0)html+=`<div class="empty" style="padding:22px 16px"><p>Se muestran los ${filtered.length} más nuevos. Faltan ${_busqResto}.</p><button class="filter-btn" style="margin-top:12px" onclick="_BUSQ_LIMITE+=BUSQ_TANDA*2;renderPedidos()">Ver ${Math.min(_busqResto,BUSQ_TANDA*2)} más</button></div>`;
   list.innerHTML=html;
   // Restaurar tarjetas que estaban abiertas y la posición de scroll
-  _openIds.forEach(id=>document.getElementById(id)?.classList.add('open'));
+  _openIds.forEach(id=>{const c=document.getElementById(id);if(c){c.classList.add('open');_llenarDetalle(c);}});
   if(_scrollY)window.scrollTo({top:_scrollY});
 }
 
@@ -2738,6 +2782,147 @@ function _armDisplay(txt){
   }
   return esc(txt);
 }
+/* ══ CRISTALES XPLUS (22/12/2026) ══
+   Casi todos los XPLUS son monofocales blancos, y los multifocales o
+   fotocromaticos se mandaban mal: el pedido decia "XPLUS MULTI" y "ORG FOTO
+   GRIS" en letra chica. xpLeer junta tipo + material + color (el FOTO a veces
+   viene solo en el material) y se muestra escrito entero en todos lados. Si el
+   pedido se contradice o no dice el color, NO adivina: manda a consultar. */
+const XP_SOL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+function xpLeer(p,n){
+  const g=k=>String(p['c'+n+'_'+k]||'').trim().toUpperCase();
+  const tipo=g('tipo'),mat=g('material'),col=g('color'),trat=g('trat');
+  if(!/X\s*-?\s*PLUS/.test(tipo))return null;
+  const todo=`${tipo} ${mat} ${col}`;
+  const multi=/MULTI/.test(todo),mono=/MONO/.test(todo);
+  const foto=/FOTO|TRANSIT/.test(todo),blanco=/BLANCO/.test(todo);
+  const foco=multi&&!mono?'multi':mono&&!multi?'mono':'duda';
+  const color=foto&&!blanco?'foto':blanco&&!foto?'blanco':'duda';
+  const tono=foto?((todo.match(/GRIS|MARR[OÓ]N|VERDE/)||[''])[0]):'';
+  const extras=[];
+  if(/RANG/.test(tipo))extras.push('RANGO EXTENDIDO');
+  if(/MEDIO PAR/.test(todo))extras.push('MEDIO PAR');
+  if(/CERCA/.test(todo))extras.push('PARA CERCA');
+  if(/LEJOS/.test(todo))extras.push('PARA LEJOS');
+  if(/INTERMEDI/.test(todo))extras.push('INTERMEDIA');
+  // Nueva Venta guarda el tratamiento en el campo del color.
+  const tr=trat||(/\bAR\b|BLUE|DUREZA/.test(col)?col:'');
+  return{n,foco,color,tono,extras,trat:tr,duda:foco==='duda'||color==='duda',ojo:foco!=='mono'||color!=='blanco'};
+}
+function xpTodos(p){return[1,2,3].map(n=>xpLeer(p,n)).filter(Boolean);}
+function xpFocoTxt(x){return x.foco==='multi'?'MULTIFOCAL':x.foco==='mono'?'MONOFOCAL':'¿MONO O MULTI?';}
+function xpColorTxt(x){return x.color==='foto'?`FOTOCROMÁTICO${x.tono?' '+x.tono:''}`:x.color==='blanco'?'BLANCO':'¿BLANCO O FOTO?';}
+function xpNombre(p,n){const x=xpLeer(p,n);return x?`XPLUS ${xpFocoTxt(x)} ${xpColorTxt(x)}`:'';}
+function xpFrase(x){
+  if(x.duda)return'El pedido no lo dice claro. Consultar con Óptica Roma antes de mandarlo.';
+  if(x.foco==='multi'&&x.color==='foto')return'Lleva las DOS cosas: multifocal y fotocromático (se oscurece con el sol). No mandar blanco.';
+  if(x.color==='foto')return'Fotocromático: se oscurece con el sol. No mandar blanco.';
+  if(x.foco==='multi')return'Multifocal, no monofocal.';
+  return'';
+}
+function xpCarteles(p){
+  const xs=xpTodos(p);
+  return xs.map(x=>{
+    const frase=xpFrase(x);
+    const det=[...x.extras,x.trat].filter(Boolean).map(esc).join(' · ');
+    return`<div class="xp${x.ojo?' ojo':''}"><div class="xp-tit">Cristal XPLUS${xs.length>1?` · par ${x.n}`:''}</div>
+      <div class="xp-bloques"><span class="xp-b ${x.foco==='multi'?'on':x.foco==='duda'?'duda':''}">${xpFocoTxt(x)}</span><span class="xp-b ${x.color==='foto'?'on':x.color==='duda'?'duda':''}">${x.color==='foto'?XP_SOL:''}${esc(xpColorTxt(x))}</span></div>
+      ${det?`<div class="xp-det">Además: <b>${det}</b></div>`:''}${frase?`<div class="xp-ojo">${frase}</div>`:''}</div>`;
+  }).join('');
+}
+/* En la fila cerrada solo los que se salen de lo comun, para que resalten. */
+function xpChips(p){
+  return xpTodos(p).filter(x=>x.ojo).map(x=>`<span class="xp-chip${x.duda?' duda':''}">${x.color==='foto'?XP_SOL:''}XPLUS ${xpFocoTxt(x)} ${esc(xpColorTxt(x))}</span>`).join('');
+}
+function hayCerca(p){return['cer_od_esf','cer_od_cil','cer_od_eje','cer_oi_esf','cer_oi_cil','cer_oi_eje'].some(k=>String(p[k]||'').trim());}
+
+/* La hoja que se imprime: una sola por pedido. */
+function hojaPedido(p){
+  const esNuevo=p.estado!=='procesado';
+  const conFact=factTieneDatos(p);
+  const fa=formatFechaHora(p.fecha_subida);
+  const fp=p.fecha_procesado?formatFechaHora(p.fecha_procesado):'';
+  const nb=getNumeroBoleta(p);
+  const nota=String(p.notas||'').trim();
+  const aviso=String(p.aviso_error||'').trim();
+  const avisoFecha=p.aviso_error_fecha?formatFechaHora(p.aviso_error_fecha):'';
+  const suc=(p.sucursal||'roma').toUpperCase();
+  const esGarantia=(p.tipo_pedido||'').toUpperCase().includes('GARANTIA');
+  const _tipoSinGar=(p.tipo_pedido||'').replace(/\s*[·\-/,]*\s*GARANT[IÍ]A\s*/gi,'').trim();
+  const tipo=['OPTICA','VALE','ENZO','CRAMI','ASSE','OTROS'].includes(_tipoSinGar.toUpperCase())?'':_tipoSinGar;
+  const armCount=[p.armazones,p.armazones2,p.armazones3].filter(Boolean).length;
+  const printCris=[p.c1_tipo?{tipo:xpNombre(p,1)||p.c1_tipo,tags:[p.c1_material,p.c1_color,p.c1_trat].filter(Boolean)}:null,p.c2_tipo?{tipo:xpNombre(p,2)||p.c2_tipo,tags:[p.c2_material,p.c2_color,p.c2_trat].filter(Boolean)}:null,p.c3_tipo?{tipo:xpNombre(p,3)||p.c3_tipo,tags:[p.c3_material,p.c3_color,p.c3_trat].filter(Boolean)}:null].filter(Boolean);
+  const printCrisHtml=printCris.length?printCris.map(c=>`<div class="print-product-card"><div class="print-product-name">${esc(c.tipo)}</div><div class="print-product-tags">${c.tags.map(t=>`<span class="print-tag">${esc(t)}</span>`).join('')||'<span class="print-tag">Sin detalle</span>'}</div></div>`).join(''):`<div class="print-product-card"><div class="print-product-name">Sin cristales</div></div>`;
+  return`
+        <!-- BANNER SUCURSAL DESTACADO -->
+        <div style="background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:20px;font-weight:900;letter-spacing:.06em;">ÓPTICA ${esc(suc)}</div>
+            <div style="font-size:9px;opacity:.65;text-transform:uppercase;letter-spacing:.1em;">Portal Rabaquino · Sistema de Pedidos</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:11px;font-weight:700;">${esc(fa)}</div>
+            <div style="font-size:10px;opacity:.7;">${esNuevo?'PENDIENTE':`PROCESADO ${esc(fp)}`}</div>
+          </div>
+        </div>
+        ${esGarantia?'<div class="hoja-garantia">GARANTÍA</div>':''}
+        ${xpCarteles(p)}
+        ${armarPrint(p)}
+        <div class="print-headline">
+          <div><div class="print-brand">Resumen de Pedido</div><div class="print-caption">${conFact?esc(factResumen(p)):`Boleta: ${esc(nb||'Sin cargar')}`}</div></div>
+          <div class="print-caption">${esc(tipo)}</div>
+        </div>
+        ${factPrint(p)}
+        <div class="print-summary">
+          <div class="print-summary-card"><div class="print-summary-label">Cliente</div><div class="print-summary-value">${esc(p.cliente||'—')}</div></div>
+          <div class="print-summary-card"><div class="print-summary-label">Cédula</div><div class="print-summary-value">${esc(p.cedula||'—')}</div></div>
+          <div class="print-summary-card"><div class="print-summary-label">Médico</div><div class="print-summary-value">${esc(p.medico||'—')}</div></div>
+          <div class="print-summary-card"><div class="print-summary-label">N° Trabajo</div><div class="print-summary-value">${esc(p.numero_trabajo||'—')}${p.numero_trabajo2?` / ${esc(p.numero_trabajo2)}`:''}${p.numero_trabajo3?` / ${esc(p.numero_trabajo3)}`:''}</div></div>
+          <div class="print-summary-card"><div class="print-summary-label">Teléfono</div><div class="print-summary-value">${esc(p.telefono||'—')}</div></div>
+          <div class="print-summary-card"><div class="print-summary-label">Sucursal</div><div class="print-summary-value" style="font-weight:900">ÓPTICA ${esc(suc)}</div></div>
+        </div>
+        ${aviso?`<div class="print-card print-note hoja-aviso"><div class="print-section-title">⚠ Para revisar${avisoFecha?` · lo avisó Óptica Roma el ${esc(avisoFecha)}`:''}</div><div class="print-note-text">${esc(aviso)}</div></div>`:''}
+        ${nota?`<div class="print-card print-note"><div class="print-section-title">Nota de la óptica</div><div class="print-note-text">${esc(nota)}</div></div>`:''}
+        <div class="print-focus">
+          <div class="print-card print-grad-wrap">
+            <div class="print-section-title">Graduación Lejos</div>
+            <table class="print-grad-table"><thead><tr><th></th><th>ESF</th><th>CIL</th><th>EJE</th></tr></thead>
+              <tbody>
+                <tr><td class="print-grad-eye">OD</td><td>${esc(p.lej_od_esf||'—')}</td><td>${esc(p.lej_od_cil||'—')}</td><td>${esc(p.lej_od_eje||'—')}</td></tr>
+                <tr><td class="print-grad-eye">OI</td><td>${esc(p.lej_oi_esf||'—')}</td><td>${esc(p.lej_oi_cil||'—')}</td><td>${esc(p.lej_oi_eje||'—')}</td></tr>
+              </tbody>
+            </table>
+            ${hayCerca(p)?`<div class="print-section-title" style="margin-top:10px">Graduación Cerca</div>
+            <table class="print-grad-table"><thead><tr><th></th><th>ESF</th><th>CIL</th><th>EJE</th></tr></thead>
+              <tbody>
+                <tr><td class="print-grad-eye">OD</td><td>${esc(p.cer_od_esf||'—')}</td><td>${esc(p.cer_od_cil||'—')}</td><td>${esc(p.cer_od_eje||'—')}</td></tr>
+                <tr><td class="print-grad-eye">OI</td><td>${esc(p.cer_oi_esf||'—')}</td><td>${esc(p.cer_oi_cil||'—')}</td><td>${esc(p.cer_oi_eje||'—')}</td></tr>
+              </tbody>
+            </table>`:''}
+            <div class="print-measures">
+              <div class="print-measure-box"><div class="print-measure-label">ADD</div><div class="print-measure-value">${esc(p.add_val||'—')}</div></div>
+              <div class="print-measure-box"><div class="print-measure-label">Dist OD/OI</div><div class="print-measure-value">${esc(p.dist_od||'—')} / ${esc(p.dist_oi||'—')}</div></div>
+              <div class="print-measure-box"><div class="print-measure-label">Alt OD/OI</div><div class="print-measure-value">${esc(p.alt_od||'—')} / ${esc(p.alt_oi||'—')}</div></div>
+            </div>
+          </div>
+          <div class="print-product-list">
+            <div class="print-card"><div class="print-section-title">Cristales</div>${printCrisHtml}</div>
+            <div class="print-card"><div class="print-section-title">Armazón${armCount>1?' ('+armCount+')':''}</div>
+              ${p.armazones?`<div class="print-frame-box"><div class="print-frame-name">${esc(p.armazones)}</div></div>`:''}
+              ${p.armazones2?`<div class="print-frame-box" style="margin-top:4px"><div class="print-frame-name">${esc(p.armazones2)}</div></div>`:''}
+              ${p.armazones3?`<div class="print-frame-box" style="margin-top:4px"><div class="print-frame-name">${esc(p.armazones3)}</div></div>`:''}
+            </div>
+            <div class="print-card"><div class="print-section-title">Precio</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+                <div class="print-measure-box"><div class="print-measure-label">Total</div><div class="print-measure-value">${esc(p.precio||'—')}</div></div>
+                <div class="print-measure-box"><div class="print-measure-label">Seña</div><div class="print-measure-value">${esc(p.sena||'—')}</div></div>
+                <div class="print-measure-box"><div class="print-measure-label">Saldo</div><div class="print-measure-value">${esc(p.saldo||'—')}</div></div>
+                <div class="print-measure-box"><div class="print-measure-label">Pago</div><div class="print-measure-value">${esc(p.forma_pago||'—')}</div></div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+}
 function renderCard(p,conDetalle=false){
   const esProcesado=p.estado==='procesado';
   const esNuevo=!esProcesado;
@@ -2765,13 +2950,10 @@ function renderCard(p,conDetalle=false){
   const armCount=[p.armazones,p.armazones2,p.armazones3].filter(Boolean).length;
 
   const cristales=[
-    p.c1_tipo?`<div class="cristal-row"><span class="cristal-badge main">${esc(p.c1_tipo)}</span>${p.c1_material?`<span class="cristal-badge">${esc(p.c1_material)}</span>`:''} ${p.c1_color?`<span class="cristal-badge">${esc(p.c1_color)}</span>`:''} ${p.c1_trat?`<span class="cristal-badge">${esc(p.c1_trat)}</span>`:''}</div>`:'',
-    p.c2_tipo?`<div class="cristal-row"><span class="cristal-badge main">${esc(p.c2_tipo)}</span>${p.c2_material?`<span class="cristal-badge">${esc(p.c2_material)}</span>`:''} ${p.c2_color?`<span class="cristal-badge">${esc(p.c2_color)}</span>`:''} ${p.c2_trat?`<span class="cristal-badge">${esc(p.c2_trat)}</span>`:''}</div>`:'',
-    p.c3_tipo?`<div class="cristal-row"><span class="cristal-badge main">${esc(p.c3_tipo)}</span>${p.c3_material?`<span class="cristal-badge">${esc(p.c3_material)}</span>`:''} ${p.c3_color?`<span class="cristal-badge">${esc(p.c3_color)}</span>`:''} ${p.c3_trat?`<span class="cristal-badge">${esc(p.c3_trat)}</span>`:''}</div>`:'',
+    p.c1_tipo?`<div class="cristal-row"><span class="cristal-badge main">${esc(xpNombre(p,1)||p.c1_tipo)}</span>${p.c1_material?`<span class="cristal-badge">${esc(p.c1_material)}</span>`:''} ${p.c1_color?`<span class="cristal-badge">${esc(p.c1_color)}</span>`:''} ${p.c1_trat?`<span class="cristal-badge">${esc(p.c1_trat)}</span>`:''}</div>`:'',
+    p.c2_tipo?`<div class="cristal-row"><span class="cristal-badge main">${esc(xpNombre(p,2)||p.c2_tipo)}</span>${p.c2_material?`<span class="cristal-badge">${esc(p.c2_material)}</span>`:''} ${p.c2_color?`<span class="cristal-badge">${esc(p.c2_color)}</span>`:''} ${p.c2_trat?`<span class="cristal-badge">${esc(p.c2_trat)}</span>`:''}</div>`:'',
+    p.c3_tipo?`<div class="cristal-row"><span class="cristal-badge main">${esc(xpNombre(p,3)||p.c3_tipo)}</span>${p.c3_material?`<span class="cristal-badge">${esc(p.c3_material)}</span>`:''} ${p.c3_color?`<span class="cristal-badge">${esc(p.c3_color)}</span>`:''} ${p.c3_trat?`<span class="cristal-badge">${esc(p.c3_trat)}</span>`:''}</div>`:'',
   ].filter(Boolean).join('')||'<span style="color:var(--text3);font-size:13px">Sin cristales</span>';
-
-  const printCris=[p.c1_tipo?{tipo:p.c1_tipo,tags:[p.c1_material,p.c1_color,p.c1_trat].filter(Boolean)}:null,p.c2_tipo?{tipo:p.c2_tipo,tags:[p.c2_material,p.c2_color,p.c2_trat].filter(Boolean)}:null,p.c3_tipo?{tipo:p.c3_tipo,tags:[p.c3_material,p.c3_color,p.c3_trat].filter(Boolean)}:null].filter(Boolean);
-  const printCrisHtml=printCris.length?printCris.map(c=>`<div class="print-product-card"><div class="print-product-name">${esc(c.tipo)}</div><div class="print-product-tags">${c.tags.map(t=>`<span class="print-tag">${esc(t)}</span>`).join('')||'<span class="print-tag">Sin detalle</span>'}</div></div>`).join(''):`<div class="print-product-card"><div class="print-product-name">Sin cristales</div></div>`;
 
   const pid=jsId(p.id);
   const armado=estadoArmado(p);
@@ -2786,6 +2968,7 @@ function renderCard(p,conDetalle=false){
           ${esGarantia?`<span class="pedido-tipo" style="background:var(--red-bg);color:var(--red);border-color:var(--red)">🔴 GARANTÍA</span>`:''}
           ${p.numero_trabajo?`<span style="color:var(--accent2);font-size:12px;font-family:var(--mono)">N° ${esc(p.numero_trabajo)}</span>`:''}${p.numero_trabajo2?`<span style="color:var(--purple);font-size:12px;font-family:var(--mono)">N°2 ${esc(p.numero_trabajo2)}</span>`:''}${p.numero_trabajo3?`<span style="color:var(--teal);font-size:12px;font-family:var(--mono)">N°3 ${esc(p.numero_trabajo3)}</span>`:''}
           ${armCount>1?`<span style="color:var(--accent2);font-size:12px;font-family:var(--mono)">👓×${armCount}</span>`:''}
+          ${xpChips(p)}
           ${armarChip(p)}
           ${aviso?`<span class="pedido-problema-chip">⚠ REVISAR</span>`:''}
           ${nota?`<span class="pedido-note-chip">Tiene nota</span>`:''}
@@ -2797,74 +2980,7 @@ function renderCard(p,conDetalle=false){
       <svg class="pedido-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
     </div>
     <div class="pedido-detalle" data-pid="${esc(p.id)}">${conDetalle?`
-      <div class="print-only">
-        <!-- BANNER SUCURSAL DESTACADO -->
-        <div style="background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-size:20px;font-weight:900;letter-spacing:.06em;">ÓPTICA ${esc(suc)}</div>
-            <div style="font-size:9px;opacity:.65;text-transform:uppercase;letter-spacing:.1em;">Portal Rabaquino · Sistema de Pedidos</div>
-          </div>
-          <div style="text-align:right">
-            <div style="font-size:11px;font-weight:700;">${esc(fa)}</div>
-            <div style="font-size:10px;opacity:.7;">${esNuevo?'PENDIENTE':`PROCESADO ${esc(fp)}`}</div>
-          </div>
-        </div>
-        ${armarPrint(p)}
-        <div class="print-headline">
-          <div><div class="print-brand">Resumen de Pedido</div><div class="print-caption">${conFact?esc(factResumen(p)):`Boleta: ${esc(nb||'Sin cargar')}`}</div></div>
-          <div class="print-caption">${esc(tipo)}</div>
-        </div>
-        ${factPrint(p)}
-        <div class="print-summary">
-          <div class="print-summary-card"><div class="print-summary-label">Cliente</div><div class="print-summary-value">${esc(p.cliente||'—')}</div></div>
-          <div class="print-summary-card"><div class="print-summary-label">Cédula</div><div class="print-summary-value">${esc(p.cedula||'—')}</div></div>
-          <div class="print-summary-card"><div class="print-summary-label">Médico</div><div class="print-summary-value">${esc(p.medico||'—')}</div></div>
-          <div class="print-summary-card"><div class="print-summary-label">N° Trabajo</div><div class="print-summary-value">${esc(p.numero_trabajo||'—')}${p.numero_trabajo2?` / ${esc(p.numero_trabajo2)}`:''}${p.numero_trabajo3?` / ${esc(p.numero_trabajo3)}`:''}</div></div>
-          <div class="print-summary-card"><div class="print-summary-label">Teléfono</div><div class="print-summary-value">${esc(p.telefono||'—')}</div></div>
-          <div class="print-summary-card"><div class="print-summary-label">Sucursal</div><div class="print-summary-value" style="font-weight:900">ÓPTICA ${esc(suc)}</div></div>
-        </div>
-        ${nota?`<div class="print-card print-note"><div class="print-section-title">Nota de la óptica</div><div class="print-note-text">${esc(nota)}</div></div>`:''}
-        <div class="print-focus">
-          <div class="print-card print-grad-wrap">
-            <div class="print-section-title">Graduación Lejos</div>
-            <table class="print-grad-table"><thead><tr><th></th><th>ESF</th><th>CIL</th><th>EJE</th></tr></thead>
-              <tbody>
-                <tr><td class="print-grad-eye">OD</td><td>${esc(p.lej_od_esf||'—')}</td><td>${esc(p.lej_od_cil||'—')}</td><td>${esc(p.lej_od_eje||'—')}</td></tr>
-                <tr><td class="print-grad-eye">OI</td><td>${esc(p.lej_oi_esf||'—')}</td><td>${esc(p.lej_oi_cil||'—')}</td><td>${esc(p.lej_oi_eje||'—')}</td></tr>
-              </tbody>
-            </table>
-            <div class="print-section-title" style="margin-top:10px">Graduación Cerca</div>
-            <table class="print-grad-table"><thead><tr><th></th><th>ESF</th><th>CIL</th><th>EJE</th></tr></thead>
-              <tbody>
-                <tr><td class="print-grad-eye">OD</td><td>${esc(p.cer_od_esf||'—')}</td><td>${esc(p.cer_od_cil||'—')}</td><td>${esc(p.cer_od_eje||'—')}</td></tr>
-                <tr><td class="print-grad-eye">OI</td><td>${esc(p.cer_oi_esf||'—')}</td><td>${esc(p.cer_oi_cil||'—')}</td><td>${esc(p.cer_oi_eje||'—')}</td></tr>
-              </tbody>
-            </table>
-            <div class="print-measures">
-              <div class="print-measure-box"><div class="print-measure-label">ADD</div><div class="print-measure-value">${esc(p.add_val||'—')}</div></div>
-              <div class="print-measure-box"><div class="print-measure-label">Dist OD/OI</div><div class="print-measure-value">${esc(p.dist_od||'—')} / ${esc(p.dist_oi||'—')}</div></div>
-              <div class="print-measure-box"><div class="print-measure-label">Alt OD/OI</div><div class="print-measure-value">${esc(p.alt_od||'—')} / ${esc(p.alt_oi||'—')}</div></div>
-            </div>
-          </div>
-          <div class="print-product-list">
-            <div class="print-card"><div class="print-section-title">Cristales</div>${printCrisHtml}</div>
-            <div class="print-card"><div class="print-section-title">Armazón${armCount>1?' ('+armCount+')':''}</div>
-              ${p.armazones?`<div class="print-frame-box"><div class="print-frame-name">${esc(p.armazones)}</div></div>`:''}
-              ${p.armazones2?`<div class="print-frame-box" style="margin-top:4px"><div class="print-frame-name">${esc(p.armazones2)}</div></div>`:''}
-              ${p.armazones3?`<div class="print-frame-box" style="margin-top:4px"><div class="print-frame-name">${esc(p.armazones3)}</div></div>`:''}
-            </div>
-            <div class="print-card"><div class="print-section-title">Precio</div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
-                <div class="print-measure-box"><div class="print-measure-label">Total</div><div class="print-measure-value">${esc(p.precio||'—')}</div></div>
-                <div class="print-measure-box"><div class="print-measure-label">Seña</div><div class="print-measure-value">${esc(p.sena||'—')}</div></div>
-                <div class="print-measure-box"><div class="print-measure-label">Saldo</div><div class="print-measure-value">${esc(p.saldo||'—')}</div></div>
-                <div class="print-measure-box"><div class="print-measure-label">Pago</div><div class="print-measure-value">${esc(p.forma_pago||'—')}</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      ${xpCarteles(p)}
       ${armarPanel(p,pid)}
       ${aviso?`<div class="pedido-highlights"><div class="pedido-highlight problema">
         <div class="pedido-highlight-label">⚠ Hay algo para revisar de este pedido</div>
@@ -2897,7 +3013,7 @@ function renderCard(p,conDetalle=false){
               <tr class="grad-oi"><td class="grad-eye">OI</td><td>${esc(p.lej_oi_esf||'—')}</td><td>${esc(p.lej_oi_cil||'—')}</td><td>${esc(p.lej_oi_eje||'—')}</td></tr>
             </tbody>
           </table>
-          ${(p.cer_od_esf||p.cer_oi_esf)?`
+          ${hayCerca(p)?`
           <div class="grad-divider"></div>
           <div class="grad-label">CERCA</div>
           <table class="grad-table">
@@ -3071,7 +3187,7 @@ function factAplica(p,k){
   return factEsDeRabaquino(factArmTxt(p,k));
 }
 function factDesc(p,k){
-  if(k==='cristal'){const xs=factCristalesTxt(p);const x=xs.filter(t=>/XPLUS/i.test(t));return(x.length?x:xs).join(' + ');}
+  if(k==='cristal'){const x=xpTodos(p).map(c=>xpNombre(p,c.n));return(x.length?x:factCristalesTxt(p)).join(' + ');}
   return factArmTxt(p,k);
 }
 function factItems(p){
@@ -3176,6 +3292,8 @@ function abrirFacturacion(id){
   items.forEach((i,n)=>{const ref=items.slice(0,n).find(r=>st[r.k].boleta);misma[i.k]=!(st[i.k].boleta&&ref&&st[i.k].boleta!==st[ref.k].boleta)&&!(st[i.k].boleta&&!ref&&n>0);});
   const generalInicial=yaTenia?'':String(getNumeroBoleta(p)||'').trim();
 
+  // Multifocal o fotocromatico: un toque de control antes de facturarlo.
+  const xpPide=xpTodos(p).some(x=>x.ojo)&&factEst(p.proc_cristal)!=='facturado';
   const trabajo=[p.numero_trabajo,p.numero_trabajo2,p.numero_trabajo3].filter(Boolean).join(' / ');
   const ov=document.createElement('div');
   ov.className='fx-ov';
@@ -3185,11 +3303,13 @@ function abrirFacturacion(id){
         <div class="fx-item-ico">${factIco(i)}</div>
         <div class="fx-item-txt"><div class="fx-item-nom">${esc(i.label)}</div><div class="fx-item-desc">${esc(i.desc||'—')}</div></div>
       </div>
+      ${i.k==='cristal'?xpCarteles(p):''}
       <div class="fx-seg" role="radiogroup" aria-label="Qué pasó con ${esc(factNombre(i))}">
         <span class="fx-seg-thumb"></span>
         ${FX_OPC.map(([v,t,ic])=>`<button type="button" role="radio" data-v="${v}">${ic}<span>${t}</span></button>`).join('')}
       </div>
       <div class="fx-plegable" data-p="boleta"><div>
+        ${i.k==='cristal'&&xpPide?`<label class="fx-xpok"><input type="checkbox" id="fx-xpok"><span>${xpTodos(p).some(x=>x.duda)?'Consulté con Óptica Roma qué cristal lleva':`Revisé el cristal: es ${esc(i.desc)}`}</span></label><div class="fx-err" id="fx-xpok-err"></div>`:''}
         ${n>0?`<button type="button" class="fx-misma"><span class="fx-switch"></span><span>Misma boleta que <span class="fx-misma-ref"></span> <span class="fx-espejo"></span></span></button>`:''}
         <div class="fx-plegable" data-p="input"><div><div class="fx-campo">
           <label for="fx-b-${i.k}">N° de boleta${items.length>1?' · '+esc(i.label.toLowerCase()):''}</label>
@@ -3323,7 +3443,7 @@ function abrirFacturacion(id){
     if(foco)setTimeout(()=>foco.focus(),180);
   }
 
-  function limpiarErrores(){ov.querySelectorAll('.fx-input.error').forEach(x=>x.classList.remove('error'));ov.querySelectorAll('.fx-err').forEach(x=>x.textContent='');}
+  function limpiarErrores(){ov.querySelectorAll('.fx-xpok.error').forEach(x=>x.classList.remove('error'));ov.querySelectorAll('.fx-input.error').forEach(x=>x.classList.remove('error'));ov.querySelectorAll('.fx-err').forEach(x=>x.textContent='');}
   function marcarError(inp,msg){
     const err=inp.parentElement.querySelector('.fx-err');
     if(err)err.textContent=msg;
@@ -3359,6 +3479,7 @@ function abrirFacturacion(id){
       pintar();
     };
   });
+  if($('#fx-xpok'))$('#fx-xpok').addEventListener('change',limpiarErrores);
   $('#fx-b-general').addEventListener('input',()=>{limpiarErrores();pintarResultado();});
 
   let cerrado=false;
@@ -3392,6 +3513,12 @@ function abrirFacturacion(id){
       marcarError(inp,'Poné el número de boleta');
       primero=primero||inp;
     });
+    const xpok=$('#fx-xpok');
+    if(xpok&&st.cristal&&st.cristal.e==='facturado'&&!xpok.checked){
+      xpok.closest('.fx-xpok').classList.add('error');
+      $('#fx-xpok-err').textContent='Mirá el cristal y marcá esta casilla';
+      primero=xpok;
+    }
     if(!act.length&&!$('#fx-b-general').value.trim()){marcarError($('#fx-b-general'),'Poné el número de boleta');primero=$('#fx-b-general');}
     if(primero){primero.focus();return;}
 
@@ -3505,18 +3632,44 @@ async function toggleGarantia(id, esGarantia){
 
 // ══ IMPRIMIR ══
 let PRINTING_ACTIVE=false;
-function imprimirPedido(id){
-  if(PRINTING_ACTIVE)return;
-  PRINTING_ACTIVE=true;
-  document.querySelectorAll('.pedido-card').forEach(c=>{c.classList.remove('open');c.classList.remove('print-target');});
-  document.body.classList.remove('printing-pedido');
-  const card=document.getElementById('card-'+id);
-  if(!card){PRINTING_ACTIVE=false;return;}
+const HOJA_ALTO_MM=255;   // entra en A4 y en Carta, con 10 mm de margen
+function prepararHoja(p){
+  let h=document.getElementById('hoja-impresion');
+  if(!h){h=document.createElement('div');h.id='hoja-impresion';document.body.appendChild(h);}
+  h.style.zoom='';
+  h.innerHTML=hojaPedido(p);
+  // Si trae notas largas o varios pares, se achica hasta entrar en una hoja.
+  h.classList.add('midiendo');
+  const tope=HOJA_ALTO_MM*96/25.4;
+  let z=1;
+  while(z>.5&&h.getBoundingClientRect().height>tope){z=Math.round((z-.04)*100)/100;h.style.zoom=z;h.style.width=(190/z)+'mm';}
+  h.classList.remove('midiendo');
+  h.style.width='';
   document.body.classList.add('printing-pedido');
-  card.classList.add('print-target','open');
-  setTimeout(()=>{window.print();setTimeout(()=>{document.body.classList.remove('printing-pedido');card.classList.remove('print-target');PRINTING_ACTIVE=false;},500);},350);
 }
-window.addEventListener('afterprint',()=>{document.body.classList.remove('printing-pedido');document.querySelectorAll('.print-target').forEach(c=>c.classList.remove('print-target'));PRINTING_ACTIVE=false;});
+function soltarHoja(){
+  document.body.classList.remove('printing-pedido');
+  const h=document.getElementById('hoja-impresion');if(h)h.innerHTML='';
+  PRINTING_ACTIVE=false;
+}
+async function imprimirPedido(id){
+  if(PRINTING_ACTIVE)return;           // doble clic: una sola impresion
+  const p=PEDIDOS.find(x=>String(x.id)===String(id));
+  if(!p)return;
+  PRINTING_ACTIVE=true;
+  try{await document.fonts.ready;}catch(e){}
+  prepararHoja(p);
+  setTimeout(()=>{window.print();setTimeout(()=>{PRINTING_ACTIVE=false;},800);},60);
+}
+// Ctrl+P con un pedido abierto: sale la misma hoja, no la lista entera.
+window.addEventListener('beforeprint',()=>{
+  if(document.body.classList.contains('printing-pedido')||VISTA_ACTUAL!=='pedidos')return;
+  const abiertas=document.querySelectorAll('.pedido-card.open');
+  if(abiertas.length!==1)return;
+  const p=PEDIDOS.find(x=>'card-'+x.id===abiertas[0].id);
+  if(p)prepararHoja(p);
+});
+window.addEventListener('afterprint',soltarHoja);
 
 // ══ ARMAZONES ══
 async function cargarArmazones(){
@@ -4130,7 +4283,7 @@ async function nvEnviarPedido(){
     const _msgMap={pendiente:'✅ Pedido enviado a Rabaquino',reserva_con_sena:'✅ Reserva con seña guardada',reserva_sin_sena:'✅ Reserva sin seña guardada',listo_para_pedir:'✅ Pedido guardado'};
     showToast(_msgMap[_estadoEnv]||'✅ Guardado','ok');
     nvLimpiar();
-    setVista('pedidos',document.querySelector('.nav-btn.active'));
+    setVista('pedidos',document.getElementById('nav-pedidos'));
     await cargarPedidos();
   }catch(e){showToast('Error al enviar pedido: '+e.message,'err');}
   finally{
