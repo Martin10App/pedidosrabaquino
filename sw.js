@@ -9,9 +9,11 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
 self.addEventListener('fetch', (event) => {
-  // Se deja pasar todo a la red, sin tocar nada. El handler existe porque
-  // algunos navegadores lo piden para considerar la página instalable.
-  event.respondWith(fetch(event.request));
+  // La página se pide siempre preguntando si cambió: si no, el navegador podía
+  // mostrar hasta 10 minutos la versión anterior. Lo demás pasa sin tocar.
+  event.respondWith(event.request.mode === 'navigate'
+    ? fetch(event.request, { cache: 'no-cache' })
+    : fetch(event.request));
 });
 
 // Al tocar un aviso de Windows, enfocar el portal ya abierto o abrirlo. La

@@ -786,6 +786,8 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .sb-pie{display:block;background:var(--f);color:var(--l);font-size:13px;font-weight:700;padding:4px 7px;}
 button.sb:hover{box-shadow:0 0 0 2px #5b6b86;}
 button.sb.sel{box-shadow:0 0 0 2px #fff;}
+#version-nueva{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9000;width:max-content;max-width:92vw;min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#ffd27a;color:#14181f;font:700 15px "Segoe UI",system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.55);cursor:pointer;}
+@media print{#version-nueva{display:none!important;}}
 .sc-lado{grid-area:lado;background:var(--sc-panel);padding:18px;display:flex;flex-direction:column;min-height:0;}
 .sc-nom{font-size:21px;font-weight:600;line-height:1.2;}
 .sc-sub{font-size:13px;color:var(--sc-s);margin-top:3px;}
@@ -811,7 +813,8 @@ button.sb.sel{box-shadow:0 0 0 2px #fff;}
   /* lo elegido queda pegado abajo, a la vista mientras se toca la grilla */
   .sc{grid-template-areas:"arriba" "grilla" "eleg" "lado";grid-template-rows:none;}
   .sc-lado{display:contents;}
-  #sc-elegida{grid-area:eleg;position:sticky;bottom:0;z-index:5;background:var(--sc-panel);border-top:1px solid var(--sc-borde);padding:12px;}
+  #sc-elegida:has(.sc-eleg){position:sticky;bottom:0;z-index:5;}
+  #sc-elegida{grid-area:eleg;background:var(--sc-panel);border-top:1px solid var(--sc-borde);padding:12px;}
   .sc-nom{font-size:17px;}.sc-eleg{margin-top:6px;}.sc-eleg>.sb{width:120px;}.sc-eleg .sb-foto{aspect-ratio:2.6;}
   .sc-falta-t{margin:0;padding:14px 12px 0;}.sc-falta{padding:2px 12px 14px;}
 }
@@ -4794,6 +4797,27 @@ function showToast(msg,type=''){
  * (el ojo violeta, para no confundirlo con el azul de la agenda del médico).
  * El service worker no cachea nada: está solo para que el navegador permita
  * instalarlo. */
+/* Version nueva del portal (22/12/2026). Una ventana que queda abierta seguia
+   dias con la pagina vieja. Al volver a ella, y como mucho cada 10 minutos, se
+   pide solo la fecha del archivo: no toca la base. No recarga sola para no
+   borrar algo a medio escribir. */
+let _VERSION_VISTA=0;
+async function verVersion(){
+  if(document.hidden||Date.now()-_VERSION_VISTA<600000||document.getElementById('version-nueva'))return;
+  _VERSION_VISTA=Date.now();
+  try{
+    const r=await fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'});
+    const web=Date.parse(r.headers.get('last-modified')||''),mia=Date.parse(document.lastModified);
+    if(!r.ok||!(web>mia+1000))return;
+    const b=document.createElement('button');
+    b.id='version-nueva';b.type='button';b.textContent='Hay una versión nueva. Tocá para actualizar';
+    b.onclick=async()=>{b.textContent='Actualizando...';try{await fetch(location.href.split('#')[0],{cache:'reload'});}catch(e){}location.reload();};
+    document.body.appendChild(b);
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',verVersion);
+setInterval(verVersion,660000);
+setTimeout(verVersion,4000);
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
     const base=window.PORTAL_ASSET_BASE||'./';
