@@ -2816,19 +2816,17 @@ function xpColorTxt(x){return x.color==='foto'?`FOTOCROMÁTICO${x.tono?' '+x.ton
 function xpNombre(p,n){const x=xpLeer(p,n);return x?`XPLUS ${xpFocoTxt(x)} ${xpColorTxt(x)}`:'';}
 function xpFrase(x){
   if(x.duda)return'El pedido no lo dice claro. Consultar con Óptica Roma antes de mandarlo.';
-  if(x.foco==='multi'&&x.color==='foto')return'Lleva las DOS cosas: multifocal y fotocromático (se oscurece con el sol). No mandar blanco.';
-  if(x.color==='foto')return'Fotocromático: se oscurece con el sol. No mandar blanco.';
-  if(x.foco==='multi')return'Multifocal, no monofocal.';
   return'';
 }
 function xpCarteles(p){
   const xs=xpTodos(p);
   return xs.map(x=>{
     const frase=xpFrase(x);
-    const det=[...x.extras,x.trat].filter(Boolean).map(esc).join(' · ');
+    // El AR solo no se muestra: los XPLUS ya lo traen. Blue block, dureza, etc. si.
+    const det=[...x.extras,x.trat==='AR'?'':x.trat].filter(Boolean).map(esc).join(' · ');
     return`<div class="xp${x.ojo?' ojo':''}"><div class="xp-tit">Cristal XPLUS${xs.length>1?` · par ${x.n}`:''}</div>
       <div class="xp-bloques"><span class="xp-b ${x.foco==='multi'?'on':x.foco==='duda'?'duda':''}">${xpFocoTxt(x)}</span><span class="xp-b ${x.color==='foto'?'on':x.color==='duda'?'duda':''}">${x.color==='foto'?XP_SOL:''}${esc(xpColorTxt(x))}</span></div>
-      ${det?`<div class="xp-det">Además: <b>${det}</b></div>`:''}${frase?`<div class="xp-ojo">${frase}</div>`:''}</div>`;
+      ${det?`<div class="xp-det"><b>${det}</b></div>`:''}${frase?`<div class="xp-ojo">${frase}</div>`:''}</div>`;
   }).join('');
 }
 /* En la fila cerrada solo los que se salen de lo comun, para que resalten. */
