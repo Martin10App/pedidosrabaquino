@@ -669,7 +669,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .stock-rab-val:hover{opacity:.7;}
 .stock-rab-val.no-edit{cursor:default;text-decoration:none;}
 .stock-rab-val.no-edit:hover{opacity:1;}
-.arm-toolbar{position:sticky;top:68px;z-index:30;background:var(--bg);padding:8px 0 10px;margin:-8px 0 8px;display:flex;flex-direction:column;gap:10px;}
+.arm-toolbar{position:sticky;top:68px;z-index:30;background:rgba(6,14,25,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:0 0 14px 14px;padding:10px 12px 12px;margin:-10px -12px 10px;display:flex;flex-direction:column;gap:10px;}
 .arm-filtros{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .arm-filtros .filter-btn{padding:7px 14px;}
 .arm-count{margin-left:auto;font-size:12px;color:var(--text2);font-family:var(--mono);}
@@ -744,13 +744,44 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .cris-grid-cell.warn{background:rgba(245,158,11,.13);}
 .cris-grid-cell.no{background:rgba(239,68,68,.1);}
 .cris-grid-cell.empty-cell{color:var(--text3);}
+.cris-grid-table thead th:first-child{left:0;z-index:13;}
 .cris-hl{background:var(--accent)!important;color:#fff!important;}
-.cris-check{color:var(--green);font-size:13px;}
-.cris-tri{color:var(--amber);font-size:13px;}
-.cris-x{color:var(--red);font-size:13px;}
-.cris-cant{font-size:14px;font-weight:700;margin-right:2px;}
-.cris-dot-ok{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin:0 2px;}
-.cris-dot-no{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);opacity:1;margin:0 2px;box-shadow:0 0 5px 1px rgba(239,68,68,.85);}
+.cq{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:18px;}
+.cq-tit{font-size:16px;font-weight:800;margin-bottom:12px;}
+.cq-campos{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;}
+.cq-campos label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--text2);}
+.cq-campos select{min-width:140px;min-height:44px;background:var(--surface);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-family:var(--mono);font-size:16px;font-weight:700;padding:8px 10px;}
+.cq-campos .filter-btn{min-height:44px;}
+.cq-ayuda{margin-top:12px;font-size:13px;color:var(--text2);}
+.cq-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px;}
+.cq-r{text-align:left;font-family:var(--sans);border:1.5px solid var(--border);border-radius:11px;background:var(--surface);padding:11px 14px;cursor:pointer;color:var(--text);}
+.cq-r:hover{filter:brightness(1.2);}
+.cq-r span{display:block;font-size:13px;font-weight:600;color:var(--text2);}
+.cq-r b{display:block;font-size:18px;margin-top:2px;}
+.cq-r.ok{border-color:var(--green);}.cq-r.ok b{color:var(--green);}
+.cq-r.warn{border-color:var(--amber);}.cq-r.warn b{color:var(--amber);}
+.cq-r.no{border-color:var(--red);}.cq-r.no b{color:var(--red);}
+.cq-r.nada b{color:var(--text2);}
+.cris-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:stretch;}
+.cris-tab{font-family:var(--sans);text-align:left;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:9px 14px;color:var(--text2);cursor:pointer;min-height:44px;}
+.cris-tab span{display:block;font-size:14px;font-weight:700;}
+.cris-tab small{font-size:11.5px;}
+.cris-tab:hover{border-color:var(--border2);color:var(--text);}
+.cris-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.cris-tabs .btn-refresh{margin-left:auto;}
+.cris-ojo{display:inline-block;font-style:normal;font-weight:800;font-size:14px;width:18px;text-align:center;color:var(--red);}
+.cris-ojo.si{color:var(--green);}
+.cris-grid-cell.buscada{outline:3px solid #F8FAFC;outline-offset:-3px;}
+.cris-ley{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text2);align-items:center;}
+.cris-ley b{display:inline-block;min-width:26px;text-align:center;padding:2px 6px;border-radius:5px;border:1px solid var(--border);font-family:var(--mono);}
+.cris-ley .ok,.cris-grid-cell.ok{color:var(--green);}.cris-ley .warn,.cris-grid-cell.warn{color:var(--amber);}.cris-ley .no,.cris-grid-cell.no{color:var(--red);}
+.cris-grid-cell{font-weight:700;}
+@media(max-width:640px){
+  .cq{padding:14px;}.cq-campos{display:grid;grid-template-columns:1fr 1fr;}.cq-campos label:first-child{grid-column:1/-1;}.cq-campos select{min-width:0;width:100%;}.cq-campos .filter-btn{grid-column:1/-1;}
+  .cq-res{grid-template-columns:1fr;gap:8px;}.cq-r{display:flex;justify-content:space-between;align-items:center;gap:10px;}.cq-r b{font-size:15px;margin:0;text-align:right;}
+  .cris-tabs{display:grid;grid-template-columns:1fr 1fr;}.cris-tab{padding:8px 11px;}.cris-tab span{font-size:13px;}.cris-tabs .btn-refresh{margin:0;justify-content:center;}
+  .cris-grid-cell{min-width:48px;padding:9px 6px;}
+}
 .cris-hover-info{font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px;padding:9px 14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;}
 
 /* NUEVA VENTA */
@@ -795,6 +826,8 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 /* MODAL FOTO */
 #foto-modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;backdrop-filter:blur(6px);}
 #foto-modal img{max-width:90vw;max-height:90vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+#foto-modal-nom{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);max-width:90vw;padding:7px 16px;border-radius:9px;background:rgba(6,14,25,.9);color:#fff;font-size:16px;font-weight:700;text-align:center;}
+#foto-modal-nom:empty{display:none;}
 #foto-modal-close{position:absolute;top:20px;right:24px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 
 /* TOAST */
@@ -1080,7 +1113,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
             <svg class="buscador-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             <input type="search" id="buscador-arm" class="buscador-input" placeholder="Modelo, código, color..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" oninput="filtrarArmazones(this.value)" onkeydown="if(event.key==='Escape'){event.preventDefault();this.value='';filtrarArmazones('');}if(event.key==='Enter')this.blur();">
           </div>
-          <button class="btn-refresh" onclick="cargarArmazones()" title="Recargar armazones">
+          <button class="btn-refresh" id="btn-refresh-arm" onclick="cargarArmazones()" title="Recargar armazones">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
             <span class="arm-refresh-txt">Refrescar</span>
           </button>
@@ -1378,6 +1411,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 <div id="foto-modal" style="display:none" onclick="cerrarFoto()">
   <button id="foto-modal-close" onclick="cerrarFoto()">✕</button>
   <img id="foto-modal-img" src="" alt="Armazón">
+  <div id="foto-modal-nom"></div>
 </div>
 
 <!-- Área de impresión recibo -->
@@ -1633,7 +1667,8 @@ async function apiPatch(table,id,data){
   throw new Error(`Tabla no soportada: ${table}`);
 }
 function imgUrl(nombre){if(!nombre)return'';return`https://www.opticaroma.store/armazones/${encodeURIComponent(nombre)}`;}
-function abrirFoto(url){document.getElementById('foto-modal').style.display='flex';document.getElementById('foto-modal-img').src=url;}
+function abrirFoto(url,nombre=''){document.getElementById('foto-modal').style.display='flex';document.getElementById('foto-modal-img').src=url;document.getElementById('foto-modal-nom').textContent=nombre;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('foto-modal').style.display!=='none')cerrarFoto();});
 function cerrarFoto(){document.getElementById('foto-modal').style.display='none';document.getElementById('foto-modal-img').src='';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarFoto();});
 
@@ -3676,20 +3711,24 @@ async function cargarArmazones(){
   _CARGANDO_ARMAZONES=true;
   const teniaArmazones=ARMAZONES.length>0;
   const list=document.getElementById('arm-list');
-  if(list)list.innerHTML='<div class="empty"><div class="empty-icon">⏳</div><h3>Cargando...</h3></div>';
-  document.getElementById('arm-count').style.display='none';
-  document.getElementById('buscador-arm').value='';
+  const btn=document.getElementById('btn-refresh-arm');
+  if(btn)btn.classList.add('spinning');
+  if(list&&!teniaArmazones)list.innerHTML='<div class="empty"><div class="empty-icon">⏳</div><h3>Cargando...</h3></div>';
   try{
-    let data=await apiGet('armazones_stock','?order=created_at.desc&limit=2000');
-    ARMAZONES=data;_ARM_BUSQ='';_ARM_LIM=ARM_TANDA;renderArmazones('');
+    const data=await apiGet('armazones_stock','?order=created_at.desc&limit=2000');
+    ARMAZONES=data||[];
+    // Se mantienen la marca, la busqueda y el filtro que estaban puestos.
+    renderArmazones(_ARM_BUSQ);
+    if(teniaArmazones&&VISTA_ACTUAL==='armazones')showToast('Armazones actualizados','ok');
     // Solo redibujar pedidos si es la primera carga del catálogo y hay alguna tarjeta desplegada que muestre armazón
     if(!teniaArmazones&&document.querySelector('.pedido-card.open'))renderPedidos();
   }catch(e){
-    if(list)list.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><h3>No disponible</h3><p>Se sincroniza al encender la PC de la óptica</p></div>';
-    const c=document.getElementById('arm-count');
-    if(c){c.textContent='Error al conectar';c.style.display='inline';c.style.color='var(--red)';}
+    // Si ya habia una lista, se deja a la vista: antes un corte la borraba.
+    if(teniaArmazones)showToast('No se pudo actualizar. Se muestra la lista anterior.','err');
+    else if(list)list.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><h3>No se pudieron cargar los armazones</h3><button class="filter-btn" style="margin-top:14px" onclick="cargarArmazones()">Probar de nuevo</button></div>';
   }finally{
     _CARGANDO_ARMAZONES=false;
+    if(btn)btn.classList.remove('spinning');
   }
 }
 /* Armazones (17/11/2026): pensado para que Rabaquino los controle desde el
@@ -3718,6 +3757,7 @@ function _armHay(a){
   return a._hay;
 }
 const _armCmp=new Intl.Collator('es',{numeric:true,sensitivity:'base'});
+function _armLista(){return ARMAZONES.filter(a=>String(a.marca||'').trim().toUpperCase()!=='CLIENTE');}
 function _armOrden(x,y){return _armCmp.compare(x.marca||'',y.marca||'')||_armCmp.compare(x.codigo||'',y.codigo||'')||_armCmp.compare(x.color||'',y.color||'');}
 function _armPasaStock(a){
   if(ARM_STOCK_FILTRO==='stock')return _armStock(a)>0;
@@ -3727,7 +3767,7 @@ function _armPasaStock(a){
 function _armBuscar(txt){
   const tokens=_armNorm(txt).split(/\s+/).map(t=>t.replace(/[^a-z0-9]/g,'')).filter(Boolean);
   if(!tokens.length)return null;
-  return ARMAZONES.filter(a=>{const h=_armHay(a);return tokens.every(t=>h.includes(t));});
+  return _armLista().filter(a=>{const h=_armHay(a);return tokens.every(t=>h.includes(t));});
 }
 function filtrarArmazones(txt){_ARM_BUSQ=String(txt||'');_ARM_LIM=ARM_TANDA;renderArmazones(_ARM_BUSQ);}
 function setArmStock(v){
@@ -3745,6 +3785,7 @@ function _armMedidas(a){
   if(d)partes.push(`D ${d}`);
   return partes.join(' · ');
 }
+function _armPrecio(v){const t=String(v).trim();return /^\d+(\.0+)?$/.test(t)?'$ '+Math.round(+t).toLocaleString('es-UY',{useGrouping:'always'}):'$ '+t.replace(/^\$\s*/,'');}
 function renderArmazonCard(a){
   const esRab=SESSION?.sucursales==='todas';
   const st=_armStock(a);
@@ -3757,13 +3798,13 @@ function renderArmazonCard(a){
   const med=_armMedidas(a);
   const titulo=[a.codigo,a.color].filter(Boolean).join(' ');
   return`<div class="stock-card${st>0?'':' arm-agotado'}">
-    <div class="arm-img-wrap">${foto?`<img src="${esc(foto)}" alt="${esc(titulo)}" loading="lazy" onclick="abrirFoto('${jsq(foto)}')" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'arm-img-placeholder',textContent:'👓'}))">`:'<span class="arm-img-placeholder">👓</span>'}
+    <div class="arm-img-wrap">${foto?`<img src="${esc(foto)}" alt="${esc(titulo)}" loading="lazy" onclick="abrirFoto('${jsq(foto)}','${jsq([a.marca,titulo].filter(Boolean).join(' '))}')" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'arm-img-placeholder',textContent:'👓'}))">`:'<span class="arm-img-placeholder">👓</span>'}
       <span class="stock-badge arm-badge ${st>0?'stock-ok':'stock-no'}">${st>0?'Roma: '+st:'AGOTADO'}</span></div>
     <div class="stock-card-body">
       <div class="arm-marca">${esc(a.marca||'—')}</div>
       <div class="arm-modelo">${esc(titulo||'Sin código')}</div>
       <div class="arm-tags">${_armMaterial(a)?`<span class="arm-tag">${esc(_armMaterial(a))}</span>`:''}${med?`<span class="arm-tag arm-tag-med" title="Calibre □ puente · alto · diagonal">${esc(med)}</span>`:''}</div>
-      ${a.precio_venta?`<div class="arm-precio">$${esc(a.precio_venta)}</div>`:''}
+      ${a.precio_venta?`<div class="arm-precio">${esc(_armPrecio(a.precio_venta))}</div>`:''}
     </div>
     <div class="stock-rab-wrap"><span class="stock-rab-label">Stock Rabaquino</span>${srHtml}</div>
   </div>`;
@@ -3784,11 +3825,11 @@ function _armContador(n,total){
 function setArmTab(key){
   ARM_TAB_ACTIVO=key;_ARM_LIM=ARM_TANDA;renderArmazones('');
   const v=document.getElementById('vista-armazones');
-  if(v&&window.innerWidth<=900&&v.getBoundingClientRect().top<0)v.scrollIntoView({block:'start',behavior:'smooth'});
+  if(v&&v.getBoundingClientRect().top<0)v.scrollIntoView({block:'start',behavior:'smooth'});
 }
 function _armGrupos(){
   const grupos={};
-  ARMAZONES.forEach(a=>{const key=a.marca||'SIN MARCA';if(!grupos[key])grupos[key]=[];grupos[key].push(a);});
+  _armLista().forEach(a=>{const key=a.marca||'SIN MARCA';if(!grupos[key])grupos[key]=[];grupos[key].push(a);});
   return grupos;
 }
 function _armSidebarItemHtml(key,its){
@@ -3810,7 +3851,7 @@ function filtrarMarcasArm(txt){ARM_MARCA_BUSQ=txt.toLowerCase();renderArmSidebar
 function renderArmazones(filtro){
   const list=document.getElementById('arm-list');
   if(!list)return;
-  const total=ARMAZONES.length;
+  const total=_armLista().length;
   if(!total){list.innerHTML='<div class="empty"><div class="empty-icon">👓</div><h3>Sin armazones</h3></div>';_armContador(0,0);return;}
   const encontrados=_armBuscar(filtro);
   if(encontrados){
@@ -3833,12 +3874,14 @@ function renderArmazones(filtro){
   const todosMarca=grupos[ARM_TAB_ACTIVO]||[];
   const activos=todosMarca.filter(_armPasaStock).sort(_armOrden);
   _armContador(activos.length,todosMarca.length);
-  const chips=keys.map(k=>`<button class="arm-chip${k===ARM_TAB_ACTIVO?' active':''}" onclick="setArmTab('${jsq(k)}')">${esc(k)} <span>${grupos[k].length}</span></button>`).join('');
+  const chips=keys.map(k=>`<button class="arm-chip${k===ARM_TAB_ACTIVO?' active':''}" onclick="setArmTab('${jsq(k)}')">${esc(k)} <span>${grupos[k].filter(_armPasaStock).length}</span></button>`).join('');
   const vacio=`<div class="empty"><div class="empty-icon">👓</div><h3>${ARM_STOCK_FILTRO==='stock'?'Ninguno con stock':'Ninguno agotado'} en ${esc(ARM_TAB_ACTIVO)}</h3></div>`;
   const gridHtml=activos.length?_armGridHtml(activos):vacio;
   const cuenta=activos.length!==todosMarca.length?`${activos.length} de ${todosMarca.length}`:`${activos.length}`;
+  const _lat=document.getElementById('arm-sidebar-list'),_latY=_lat?_lat.scrollTop:0;
   list.innerHTML=`<div class="arm-chips" id="arm-chips">${chips}</div><div class="cris-layout"><div class="cris-sidebar arm-sidebar"><div class="cris-sidebar-head"><div class="cris-sidebar-title">Marcas</div><input class="cris-sidebar-search" placeholder="Buscar marca..." value="${esc(ARM_MARCA_BUSQ)}" oninput="filtrarMarcasArm(this.value)"></div><div class="cris-sidebar-list" id="arm-sidebar-list"></div></div><div class="cris-main"><div class="arm-grupo-tit">${esc(ARM_TAB_ACTIVO)} <span>(${cuenta})</span></div>${gridHtml}</div></div>`;
   renderArmSidebarList();
+  if(_latY)document.getElementById('arm-sidebar-list').scrollTop=_latY;
   // Que la marca elegida quede a la vista en la tira del celular
   const act=list.querySelector('.arm-chip.active');
   if(act){const tira=act.parentElement;tira.scrollLeft=act.offsetLeft-tira.clientWidth/2+act.clientWidth/2;}
@@ -3884,84 +3927,151 @@ async function editarStockRab(id,val){
 }
 
 // ══ CRISTALES GRILLA ══
+/* Rehecha el 22/12/2026. Arriba se pregunta por una graduacion y contesta en
+   todos los tipos a la vez; abajo, la grilla del tipo elegido. Los tipos se
+   llaman igual que en el cartel de los pedidos (el nombre que viene de la base
+   trae roto el acento: "Fotocrom tico"). */
+let CRIS_Q={esf:'',cil:'',add:''};
+let _CARGANDO_CRIS=false;
 async function cargarCristalesStock(){
+  if(_CARGANDO_CRIS)return;
+  _CARGANDO_CRIS=true;
   const list=document.getElementById('cris-list');
-  list.innerHTML='<div class="empty"><div class="empty-icon">⏳</div><h3>Cargando...</h3></div>';
+  const tenia=CRISTALES_STOCK.length>0;
+  if(!tenia)list.innerHTML='<div class="empty"><div class="empty-icon">⏳</div><h3>Cargando...</h3></div>';
+  document.getElementById('btn-refresh-cris')?.classList.add('spinning');
   try{
-    const data=await apiGet('cristales_stock','?order=tipo.asc,subtipo.asc,esf.asc&limit=5000');
-    CRISTALES_STOCK=data;CRIS_TAB_ACTIVO=null;
-    console.log('Tipos distintos:', [...new Set(CRISTALES_STOCK.map(c=>c.subtipo||c.tipo))]);
+    CRISTALES_STOCK=await apiGet('cristales_stock','?order=tipo.asc,subtipo.asc,esf.asc&limit=5000')||[];
     renderCristalesStock();
-  }catch(e){list.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><h3>No disponible</h3><p>Se sincroniza al encender la PC</p></div>';}
+    if(tenia)showToast('Cristales actualizados','ok');
+  }catch(e){
+    if(tenia)showToast('No se pudo actualizar. Se muestra el stock anterior.','err');
+    else list.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><h3>No se pudieron cargar los cristales</h3><button class="filter-btn" style="margin-top:14px" onclick="cargarCristalesStock()">Probar de nuevo</button></div>';
+  }finally{_CARGANDO_CRIS=false;document.getElementById('btn-refresh-cris')?.classList.remove('spinning');}
 }
-function setCrisTab(key){CRIS_TAB_ACTIVO=key;renderCristalesStock();}
-const CRIS_HOVER_DEFAULT='👉 Pasá el mouse sobre una celda para ver su graduación';
-function crisHover(txt){const el=document.getElementById('cris-hover-info');if(el)el.textContent='👉 Graduación: '+txt;}
-function crisHoverReset(){const el=document.getElementById('cris-hover-info');if(el)el.textContent=CRIS_HOVER_DEFAULT;}
-function crisCellHover(td,info){
-  crisHover(info);
-  const tr=td.closest('tr');
-  const esfCell=tr.querySelector('.cris-grid-esf');
-  if(esfCell)esfCell.classList.add('cris-hl');
-  const table=td.closest('table');
-  const idx=Array.prototype.indexOf.call(tr.children,td);
-  const th=table.querySelectorAll('thead th')[idx];
-  if(th)th.classList.add('cris-hl');
+function _crisVal(v){const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)?null:Math.round(n*100)/100;}
+function _crisGrad(n){return n===0?'0.00':(n>0?'+':'')+n.toFixed(2);}
+function _crisEsMulti(c){return /MULTI/i.test(`${c.tipo||''} ${c.subtipo||''}`)||!!(c.ojo&&c.ojo!=='None');}
+function _crisOjo(c){return /^(L|OI|I)/i.test(String(c.ojo||''))?'OI':'OD';}
+function _crisCant(c){
+  if(!c||!c.disponible||c.disponible==='0'||c.disponible==='false')return 0;
+  const n=parseInt(c.cantidad??1,10);return isNaN(n)?1:Math.max(0,n);
 }
-function crisCellHoverOut(){
-  crisHoverReset();
-  document.querySelectorAll('.cris-hl').forEach(el=>el.classList.remove('cris-hl'));
-}
-function crisMultiClick(info,odOk,oiOk){
-  if(odOk&&oiOk){showToast('✅ Disponible en los dos ojos: '+info,'ok');return;}
-  if(!odOk&&!oiOk){showToast('❌ Agotado en los dos ojos: '+info,'err');return;}
-  const ojo=odOk?'izquierdo (OI)':'derecho (OD)';
-  showToast(`⚠️ Falta ${info} del ojo ${ojo}`,'err');
-}
-function crisMonoClick(info,disponible,cantidad){
-  if(!disponible||cantidad<=0){showToast(`❌ Agotado: ${info}`,'err');return;}
-  if(cantidad===1){showToast(`⚠️ Queda solo 1: ${info}`,'nuevo');return;}
-  showToast(`✅ Disponible: ${info} (quedan ${cantidad})`,'ok');
+function crisNombre(c){
+  const t=`${c.tipo||''} ${c.subtipo||''}`.toUpperCase();
+  if(!t.includes('XPLUS'))return String(c.subtipo||c.tipo||'SIN TIPO');
+  return `${/MULTI/.test(t)?'Multifocal':'Monofocal'} ${/FOTO/.test(t)?'Fotocromático':'Blanco'}${/BLUE/.test(t)?' Blue Block':''}`;
 }
 function _crisGrupos(){
-  const grupos={};
-  CRISTALES_STOCK.forEach(c=>{const key=c.subtipo||c.tipo||'SIN TIPO';if(!grupos[key])grupos[key]=[];grupos[key].push(c);});
-  return grupos;
+  const m=new Map();
+  CRISTALES_STOCK.forEach(c=>{
+    const k=crisNombre(c);
+    if(!m.has(k))m.set(k,{nombre:k,multi:_crisEsMulti(c),foto:/FOTO/i.test(c.tipo||''),blue:/BLUE/i.test(c.tipo||''),celdas:new Map(),hay:0,no:0});
+    const g=m.get(k),esf=_crisVal(c.esf),col=g.multi?_crisVal(c.add_val):(_crisVal(c.cil)??0);
+    if(esf===null||col===null)return;
+    const kk=esf+'|'+col,cel=g.celdas.get(kk)||{esf,col};
+    const n=_crisCant(c);
+    if(g.multi)cel[_crisOjo(c)]=n;else cel.n=n;
+    g.celdas.set(kk,cel);
+    if(n>0)g.hay++;else g.no++;
+  });
+  return [...m.values()].sort((a,b)=>(a.multi-b.multi)||(a.foto-b.foto)||(a.blue-b.blue)||a.nombre.localeCompare(b.nombre));
 }
-function renderCrisSidebarList(){
-  const cont=document.getElementById('cris-sidebar-list');
-  if(!cont)return;
-  const grupos=_crisGrupos();
-  let keys=Object.keys(grupos).sort();
-  if(CRIS_TIPO_BUSQ)keys=keys.filter(k=>k.toLowerCase().includes(CRIS_TIPO_BUSQ));
-  if(!keys.length){cont.innerHTML='<div class="cris-sidebar-empty">Sin tipos</div>';return;}
-  cont.innerHTML=keys.map(key=>{const its=grupos[key];const d=its.filter(c=>c.disponible).length,ag=its.filter(c=>!c.disponible).length;const act=key===CRIS_TAB_ACTIVO;return`<div class="cris-tipo-item ${act?'active':''}" onclick="setCrisTab('${jsq(key)}')"><div class="cris-tipo-item-row"><div class="cris-tipo-item-check">${act?'✓':''}</div><div class="cris-tipo-item-name">${esc(key)}</div></div><div class="cris-tipo-item-stats"><span style="color:var(--green)">✓ ${d}</span>${ag>0?`<span style="color:var(--red)">✗ ${ag}</span>`:''}</div></div>`;}).join('');
+/* clase y texto de una celda; se usa igual en la grilla y en la consulta */
+function _crisEstado(g,cel){
+  if(!cel)return{cls:'nada',txt:'Fuera de rango'};
+  if(!g.multi)return cel.n>1?{cls:'ok',txt:`Hay ${cel.n}`}:cel.n===1?{cls:'warn',txt:'Queda 1'}:{cls:'no',txt:'Agotado'};
+  const od=cel.OD||0,oi=cel.OI||0;
+  if(od&&oi)return{cls:'ok',txt:'Hay los dos ojos'};
+  if(!od&&!oi)return{cls:'no',txt:'Agotado en los dos ojos'};
+  return{cls:'warn',txt:`Falta el ${od?'izquierdo (OI)':'derecho (OD)'}`};
 }
-function filtrarTiposCrisSidebar(txt){CRIS_TIPO_BUSQ=txt.toLowerCase();renderCrisSidebarList();}
+function setCrisTab(nombre){CRIS_TAB_ACTIVO=nombre;renderCristalesStock();}
+function crisConsulta(campo,v){
+  CRIS_Q[campo]=v;
+  // Con ADD es multifocal (el stock no tiene cilindro); con CIL, monofocal.
+  if(campo==='add'&&v)CRIS_Q.cil='';
+  if(campo==='cil'&&v)CRIS_Q.add='';
+  // La grilla de abajo acompaña: si se pregunta por un multifocal, muestra uno.
+  const gs=_crisGrupos(),multi=CRIS_Q.add!=='',act=gs.find(g=>g.nombre===CRIS_TAB_ACTIVO);
+  if(CRIS_Q.esf!==''&&(!act||act.multi!==multi))CRIS_TAB_ACTIVO=(gs.find(g=>g.multi===multi)||act||gs[0]).nombre;
+  renderCristalesStock();
+}
+function crisLimpiar(){CRIS_Q={esf:'',cil:'',add:''};renderCristalesStock();}
+function crisVer(nombre){
+  CRIS_TAB_ACTIVO=nombre;renderCristalesStock();
+  document.querySelector('.cris-grid-cell.buscada')?.scrollIntoView({block:'center',inline:'center'});
+}
+function _crisRespuesta(grupos){
+  if(CRIS_Q.esf==='')return'<div class="cq-ayuda">Elegí el esférico. Para monofocal sumá el cilindro; para multifocal, la adición.</div>';
+  const esf=+CRIS_Q.esf,multi=CRIS_Q.add!=='',col=multi?+CRIS_Q.add:+(CRIS_Q.cil||0);
+  return'<div class="cq-res">'+grupos.filter(g=>g.multi===multi).map(g=>{
+    const e=_crisEstado(g,g.celdas.get(esf+'|'+col));
+    return`<button type="button" class="cq-r ${e.cls}" onclick="crisVer('${jsq(g.nombre)}')"><span>${esc(g.nombre)}</span><b>${esc(e.txt)}</b></button>`;
+  }).join('')+'</div>';
+}
+function crisMarcar(td){
+  document.querySelectorAll('.cris-hl').forEach(el=>el.classList.remove('cris-hl'));
+  const inf=document.getElementById('cris-hover-info');
+  if(!td){if(inf)inf.textContent=inf.dataset.ayuda;return;}
+  const tr=td.parentElement;
+  tr.firstElementChild.classList.add('cris-hl');
+  td.closest('table').tHead.rows[0].cells[td.cellIndex].classList.add('cris-hl');
+  if(inf)inf.textContent=td.dataset.txt;
+}
 function renderCristalesStock(){
   const list=document.getElementById('cris-list');
-  if(!CRISTALES_STOCK.length)return;
+  if(!CRISTALES_STOCK.length){list.innerHTML='<div class="empty"><div class="empty-icon">🔍</div><h3>No hay stock de cristales cargado</h3><button class="filter-btn" style="margin-top:14px" onclick="cargarCristalesStock()">Probar de nuevo</button></div>';return;}
   const grupos=_crisGrupos();
-  const keys=Object.keys(grupos).sort();
-  if(!CRIS_TAB_ACTIVO||!grupos[CRIS_TAB_ACTIVO])CRIS_TAB_ACTIVO=keys[0];
-  const items=grupos[CRIS_TAB_ACTIVO]||[];
-  const esMulti=items.some(c=>c.ojo&&c.ojo!=='None'&&c.ojo!=='');
-  let gridHtml='';
-  if(esMulti){
-    const byKey={};items.forEach(c=>{const k=`${c.esf}|${c.add_val||''}|${c.ojo||'R'}`;byKey[k]=c;});
-    const esfV=[...new Set(items.map(c=>c.esf))].filter(Boolean).sort((a,b)=>parseNum(a)-parseNum(b));
-    const addV=[...new Set(items.map(c=>c.add_val).filter(v=>v&&v!=='None'))].sort((a,b)=>parseNum(a)-parseNum(b));
-    gridHtml=`<div class="cris-grid-scroll"><table class="cris-grid-table"><thead><tr><th>ESF</th>${addV.map(a=>`<th>+${parseFloat(a).toFixed(2)}<br><small style="font-size:9px">OD·OI</small></th>`).join('')}</tr></thead><tbody>${esfV.map(esf=>`<tr><td class="cris-grid-esf">${esc(fmtNum(esf))}</td>${addV.map(add=>{const od=byKey[`${esf}|${add}|R`]||byKey[`${esf}|${add}|OD`];const oi=byKey[`${esf}|${add}|L`]||byKey[`${esf}|${add}|OI`];const cls=(od?.disponible&&oi?.disponible)?'ok':(!od&&!oi)?'empty-cell':(!od?.disponible&&!oi?.disponible)?'no':'warn';const info=`ESF ${fmtNum(esf)}  ADD +${parseFloat(add).toFixed(2)}`;const odOk=!!od?.disponible,oiOk=!!oi?.disponible;return`<td class="cris-grid-cell ${cls}" style="cursor:pointer" onmouseover="crisCellHover(this,'${jsq(info)}')" onmouseout="crisCellHoverOut()" onclick="crisMultiClick('${jsq(info)}',${odOk},${oiOk})"><span class="${odOk?'cris-dot-ok':'cris-dot-no'}"></span><span class="${oiOk?'cris-dot-ok':'cris-dot-no'}"></span></td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;
-  }else{
-    const byKey={};items.forEach(c=>{byKey[`${c.esf}|${c.cil||'0.00'}`]=c;});
-    const esfV=[...new Set(items.map(c=>c.esf))].filter(Boolean).sort((a,b)=>parseNum(a)-parseNum(b));
-    const cilV=[...new Set(items.map(c=>c.cil).filter(v=>v&&v!=='None'))].sort((a,b)=>parseNum(a)-parseNum(b));
-    gridHtml=`<div class="cris-grid-scroll"><table class="cris-grid-table"><thead><tr><th>ESF\\CIL</th>${cilV.map(cil=>`<th>${esc(fmtNum(cil))}</th>`).join('')}</tr></thead><tbody>${esfV.map(esf=>`<tr><td class="cris-grid-esf">${esc(fmtNum(esf))}</td>${cilV.map(cil=>{const c=byKey[`${esf}|${cil}`];const info=`ESF ${fmtNum(esf)}  CIL ${fmtNum(cil)}`;const hov=` onmouseover="crisCellHover(this,'${jsq(info)}')" onmouseout="crisCellHoverOut()"`;if(!c)return`<td class="cris-grid-cell empty-cell"${hov}>—</td>`;const cant=parseInt(c.cantidad||'1');const clk=(disp,ca)=>` onclick="crisMonoClick('${jsq(info)}',${disp},${ca})" style="cursor:pointer"`;if(!c.disponible)return`<td class="cris-grid-cell no"${hov}${clk(false,0)}><span class="cris-cant">0</span><span class="cris-x">✗</span></td>`;if(cant===1)return`<td class="cris-grid-cell warn"${hov}${clk(true,1)}><span class="cris-cant">1</span><span class="cris-tri">⚠</span></td>`;return`<td class="cris-grid-cell ok"${hov}${clk(true,cant)}><span class="cris-cant">${cant}</span><span class="cris-check">✓</span></td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;
-  }
-  const d=items.filter(c=>c.disponible).length,ag=items.filter(c=>!c.disponible).length;
-  list.innerHTML=`<div class="cris-layout"><div class="cris-sidebar"><div class="cris-sidebar-head"><div class="cris-sidebar-title">Tipos</div><input class="cris-sidebar-search" placeholder="Buscar tipo..." value="${esc(CRIS_TIPO_BUSQ)}" oninput="filtrarTiposCrisSidebar(this.value)"></div><div class="cris-sidebar-list" id="cris-sidebar-list"></div></div><div class="cris-main"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px"><span style="font-size:15px;font-weight:700">${esc(CRIS_TAB_ACTIVO)}</span><div style="display:flex;gap:12px"><span style="font-size:12px;color:var(--green)">✓ ${d}</span>${ag>0?`<span style="font-size:12px;color:var(--red)">✗ ${ag}</span>`:''}<span style="font-size:12px;color:var(--text2)">Total: ${items.length}</span></div></div><div class="cris-hover-info" id="cris-hover-info">${CRIS_HOVER_DEFAULT}</div>${gridHtml}<div style="margin-top:10px;display:flex;gap:12px;flex-wrap:wrap"><span style="font-size:11px;color:var(--text2)"><span style="background:rgba(16,185,129,.2);padding:1px 6px;border-radius:4px;color:var(--green)">2✓</span> Disponible</span><span style="font-size:11px;color:var(--text2)"><span style="background:rgba(245,158,11,.2);padding:1px 6px;border-radius:4px;color:var(--amber)">1⚠</span> Stock bajo</span><span style="font-size:11px;color:var(--text2)"><span style="background:rgba(239,68,68,.15);padding:1px 6px;border-radius:4px;color:var(--red)">0✗</span> Agotado</span></div></div></div>`;
-  renderCrisSidebarList();
+  const g=grupos.find(x=>x.nombre===CRIS_TAB_ACTIVO)||grupos[0];
+  CRIS_TAB_ACTIVO=g.nombre;
+  const num=(a,b)=>a-b,unicos=xs=>[...new Set(xs)].sort(num);
+  const todas=m=>grupos.filter(x=>m===undefined||x.multi===m).flatMap(x=>[...x.celdas.values()]);
+  const ops=(vals,sel,vacio)=>`<option value="">${vacio}</option>`+vals.map(v=>`<option value="${v}"${sel!==''&&+sel===v?' selected':''}>${_crisGrad(v)}</option>`).join('');
+  const celdas=[...g.celdas.values()];
+  const esfV=unicos(celdas.map(c=>c.esf));
+  // El cilindro va de 0 para arriba: lo mas pedido queda primero a la vista.
+  const colV=g.multi?unicos(celdas.map(c=>c.col)):unicos(celdas.map(c=>c.col)).reverse();
+  const qMulti=CRIS_Q.add!=='',qCol=qMulti?+CRIS_Q.add:+(CRIS_Q.cil||0);
+  const eje=g.multi?'ADD':'CIL';
+  const celda=(esf,col)=>{
+    const cel=g.celdas.get(esf+'|'+col),e=_crisEstado(g,cel);
+    const busc=CRIS_Q.esf!==''&&g.multi===qMulti&&+CRIS_Q.esf===esf&&qCol===col?' buscada':'';
+    const txt=`ESF ${_crisGrad(esf)} · ${eje} ${_crisGrad(col)}: ${e.txt}`;
+    const ojo=n=>n?'<i class="cris-ojo si">✓</i>':'<i class="cris-ojo">✗</i>';
+    const dentro=!cel?'':g.multi?ojo(cel.OD)+ojo(cel.OI):cel.n;
+    return`<td class="cris-grid-cell ${cel?e.cls:'empty-cell'}${busc}" data-txt="${esc(txt)}">${dentro}</td>`;
+  };
+  const viejo=document.getElementById('cris-scroll');
+  const pos=viejo&&viejo.dataset.g===g.nombre?[viejo.scrollLeft,viejo.scrollTop]:null;
+  const ayuda=matchMedia('(hover:none)').matches?'Tocá una celda para ver la graduación':'Pasá el mouse por una celda para ver la graduación';
+  list.innerHTML=`
+    <div class="cq">
+      <div class="cq-tit">¿Hay este cristal?</div>
+      <div class="cq-campos">
+        <label>ESF<select onchange="crisConsulta('esf',this.value)">${ops(unicos(todas().map(c=>c.esf)),CRIS_Q.esf,'Elegir')}</select></label>
+        <label>CIL<select onchange="crisConsulta('cil',this.value)">${ops(unicos(todas(false).map(c=>c.col)).reverse(),CRIS_Q.cil,'Sin cilindro')}</select></label>
+        <label>ADD (multifocal)<select onchange="crisConsulta('add',this.value)">${ops(unicos(todas(true).map(c=>c.col)),CRIS_Q.add,'Sin adición')}</select></label>
+        ${CRIS_Q.esf!==''||CRIS_Q.cil!==''||CRIS_Q.add!==''?'<button type="button" class="filter-btn" onclick="crisLimpiar()">Limpiar</button>':''}
+      </div>
+      ${_crisRespuesta(grupos)}
+    </div>
+    <div class="cris-tabs">${grupos.map(x=>`<button type="button" class="cris-tab${x===g?' active':''}" aria-pressed="${x===g}" onclick="setCrisTab('${jsq(x.nombre)}')"><span>${esc(x.nombre)}</span><small>${x.no?`${x.no} agotados`:'Completo'}</small></button>`).join('')}
+      <button class="btn-refresh" id="btn-refresh-cris" onclick="cargarCristalesStock()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Refrescar</button></div>
+    <div class="cris-hover-info" id="cris-hover-info" aria-live="polite" data-ayuda="${ayuda}">${ayuda}</div>
+    <div class="cris-grid-scroll" id="cris-scroll" data-g="${esc(g.nombre)}"><table class="cris-grid-table"><thead><tr><th>ESF \\ ${eje}</th>${colV.map(c=>`<th>${_crisGrad(c)}${g.multi?'<br><small>OD OI</small>':''}</th>`).join('')}</tr></thead><tbody>${esfV.map(e=>`<tr data-esf="${e}"><td class="cris-grid-esf">${_crisGrad(e)}</td>${colV.map(c=>celda(e,c)).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="cris-ley">${g.multi?'<span><i class="cris-ojo si">✓</i> Hay</span><span><i class="cris-ojo">✗</i> Agotado</span><span>Primero el derecho (OD), después el izquierdo (OI)</span>':'<span><b class="ok">2</b> Hay</span><span><b class="warn">1</b> Queda uno</span><span><b class="no">0</b> Agotado</span>'}<span><b class="nada">&nbsp;</b> Fuera de rango</span></div>`;
+  const sc=document.getElementById('cris-scroll');
+  if(pos){sc.scrollLeft=pos[0];sc.scrollTop=pos[1];}
+  else{const cero=sc.querySelector('tr[data-esf="0"]');if(cero)sc.scrollTop=Math.max(0,cero.offsetTop-sc.clientHeight/2);}
 }
+(function(){
+  const l=document.getElementById('cris-list');
+  const cel=e=>e.target.closest&&e.target.closest('.cris-grid-cell');
+  l.addEventListener('mouseover',e=>{const c=cel(e);if(c)crisMarcar(c);});
+  l.addEventListener('click',e=>{const c=cel(e);if(c)crisMarcar(c);});
+  l.addEventListener('mouseleave',()=>{if(!matchMedia('(hover:none)').matches)crisMarcar(null);});
+})();
 
 // ══ NUEVA VENTA ══
 function buscarCristal(n,txt){
