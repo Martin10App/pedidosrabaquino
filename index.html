@@ -472,6 +472,18 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .fx-rapidos[data-r="pendiente"] button{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.32);color:#FCD34D;}
 .fx-rapidos[data-r="pendiente"] button:hover{background:rgba(251,191,36,.17);}
 .fx-rapidos[data-r="pendiente"] button.on{background:rgba(251,191,36,.24);border-color:var(--amber);color:#fff;font-weight:700;box-shadow:0 0 0 2px rgba(251,191,36,.18);}
+.sb.toca{position:relative;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .32s cubic-bezier(.34,1.5,.64,1),box-shadow .25s,border-color .25s;}
+.sb.toca>span{transition:filter .3s,opacity .3s;}
+.sb.toca:hover{transform:translateY(-3px);}
+.sb.toca:focus-visible{outline:3px solid var(--accent2);outline-offset:2px;}
+.sb.toca.si{box-shadow:0 0 0 3px #22C58B,0 8px 20px rgba(34,197,139,.28);}
+.sb.toca.no{transform:scale(.93);border-color:#64748B;}
+.sb.toca.no>span:not(.sb-marca){filter:grayscale(1) brightness(.6);opacity:.6;}
+.sb.toca>.sb-marca{position:absolute;right:5px;top:44%;z-index:2;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:#16A36F;border:2px solid #fff;color:#fff;font:800 11px var(--sans);letter-spacing:.06em;box-shadow:0 3px 9px rgba(0,0,0,.4);}
+.sb.toca.no>.sb-marca{right:50%;margin-right:-34px;width:68px;height:28px;background:#C98A06;}
+.sb.cambio>.sb-marca{animation:sb-salta .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes sb-salta{0%{transform:scale(0);}100%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){.sb.toca,.sb.toca>span{transition:none;}.sb.cambio>.sb-marca{animation:none;}}
 .fx-ojos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:12px;}
 .fx-ojos button{background:var(--bg);border:1px solid var(--border2);border-radius:10px;color:var(--text2);font-family:var(--sans);font-size:12.5px;font-weight:700;padding:9px 6px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;}
 .fx-ojos button:hover{color:var(--text);border-color:var(--text3);}
@@ -3519,6 +3531,7 @@ function abrirFacturacion(id){
   const cri=items.find(i=>i.k==='cristal'),yaFue=cri?cri.ojo:'';
   let soloOjo=yaFue;
   const puedeUnOjo=!!cri&&(!!yaFue||(()=>{const xs=xpTodos(p),g=xs.length===1&&factCristalesTxt(p).length===1&&!xs[0].extras.includes('MEDIO PAR')?xpGrads(p,xs[0]):null;return!!g&&g.ojos.every(Boolean);})());
+  let sobres=[];                                   // los dos sobres, para tocarlos
   const parcial=k=>k==='cristal'&&!!soloOjo&&st[k].e==='facturado';
   // Lo que ya fue con la primera boleta no cambia cuando mandan el otro ojo.
   if(yaFue)items.forEach(i=>{if(i.k!=='cristal'&&st[i.k].boleta)misma[i.k]=false;});
@@ -3616,8 +3629,16 @@ function abrirFacturacion(id){
       if(i.k==='cristal'&&puedeUnOjo){
         abrir(fila,'ojo',e==='facturado');
         fila.querySelectorAll('.fx-ojos button').forEach(b=>{const on=b.dataset.ojo===soloOjo;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
-        const h=$('#fx-ojo-hint'),t=soloOjo?`Queda en Pendientes hasta que manden el ${factOtro(soloOjo)}.`:yaFue?`Si el ${factOtro(yaFue)} va con otra boleta, poné ese número: quedan las dos.`:'';
+        const h=$('#fx-ojo-hint'),t=soloOjo?`Queda en Pendientes hasta que manden el ${factOtro(soloOjo)}.`:yaFue?`Si el ${factOtro(yaFue)} va con otra boleta, poné ese número: quedan las dos.`:sobres.length?'¿Falta uno? Tocá ese sobre.':'';
         h.style.display=t?'':'none';h.textContent=t;
+        sobres.forEach((b,n)=>{
+          const o=n?'L':'R',va=!soloOjo||soloOjo===o,act=e==='facturado',antes=b.dataset.va;
+          b.classList.toggle('toca',act);b.classList.toggle('si',act&&va);b.classList.toggle('no',act&&!va);
+          b.tabIndex=act?0:-1;b.setAttribute('aria-checked',va?'true':'false');b.setAttribute('aria-disabled',act?'false':'true');
+          const m=b.querySelector('.sb-marca');m.style.display=act?'':'none';m.innerHTML=va?FX_SVG_OK:'FALTA';
+          b.dataset.va=va?'1':'0';
+          if(antes&&antes!==b.dataset.va){b.classList.remove('cambio');void b.offsetWidth;b.classList.add('cambio');}
+        });
       }
       abrir(fila,'nota',e==='no_hay'||e==='pendiente'||solo);
       abrir(fila,'despues',e==='pendiente');
@@ -3725,6 +3746,19 @@ function abrirFacturacion(id){
       pintar();
     };
   });
+  // Tocar un sobre = "ese no lo tengo" (o ya lo tengo). Siempre queda uno prendido.
+  if(puedeUnOjo){
+    const bs=[...filaDe('cristal').querySelectorAll('.xp-par .sb')];
+    if(bs.length===2)sobres=bs;
+    sobres.forEach((b,n)=>{
+      const o=n?'L':'R';
+      b.setAttribute('role','checkbox');b.setAttribute('aria-label',`Va el ${FACT_OJO[o]}`);
+      b.insertAdjacentHTML('beforeend','<span class="sb-marca" aria-hidden="true"></span>');
+      const tocar=()=>{if(st.cristal.e!=='facturado')return;const otro=o==='R'?'L':'R';soloOjo=soloOjo===otro?'':otro;limpiarErrores();pintar();};
+      b.addEventListener('click',tocar);
+      b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tocar();}});
+    });
+  }
   if($('#fx-xpok'))$('#fx-xpok').addEventListener('change',limpiarErrores);
   $('#fx-b-general').addEventListener('input',()=>{limpiarErrores();pintarResultado();});
 
@@ -3737,7 +3771,7 @@ function abrirFacturacion(id){
   }
   function onTecla(e){
     if(e.key==='Escape'){e.stopPropagation();cerrar();}
-    else if(e.key==='Enter'&&!e.shiftKey&&!(e.target&&e.target.closest&&e.target.closest('.fx-seg,.fx-ojos,.fx-rapidos,.fx-misma,.fx-otro,.fx-fuera,.fx-cerrar,.fx-btn'))){e.preventDefault();guardar();}
+    else if(e.key==='Enter'&&!e.shiftKey&&!(e.target&&e.target.closest&&e.target.closest('.sb.toca,.fx-seg,.fx-ojos,.fx-rapidos,.fx-misma,.fx-otro,.fx-fuera,.fx-cerrar,.fx-btn'))){e.preventDefault();guardar();}
   }
   document.addEventListener('keydown',onTecla,true);
   $('.fx-cerrar').onclick=cerrar;
