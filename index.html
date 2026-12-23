@@ -472,6 +472,12 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .fx-rapidos[data-r="pendiente"] button{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.32);color:#FCD34D;}
 .fx-rapidos[data-r="pendiente"] button:hover{background:rgba(251,191,36,.17);}
 .fx-rapidos[data-r="pendiente"] button.on{background:rgba(251,191,36,.24);border-color:var(--amber);color:#fff;font-weight:700;box-shadow:0 0 0 2px rgba(251,191,36,.18);}
+.fx-ojos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:12px;}
+.fx-ojos button{background:var(--bg);border:1px solid var(--border2);border-radius:10px;color:var(--text2);font-family:var(--sans);font-size:12.5px;font-weight:700;padding:9px 6px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;}
+.fx-ojos button:hover{color:var(--text);border-color:var(--text3);}
+.fx-ojos button.on{color:#fff;border-color:var(--green);background:rgba(34,197,139,.18);}
+.fx-ojos button.on:not([data-ojo=""]){color:#FFE9B0;border-color:var(--amber);background:rgba(251,191,36,.18);}
+.fx-ojos button:focus-visible{outline:2px solid var(--accent2);outline-offset:1px;}
 .fx-hint{padding-top:10px;font-size:12.5px;color:#F6D38A;display:flex;align-items:center;gap:8px;}
 .fx-misma{display:flex;align-items:center;gap:10px;padding-top:12px;font-size:13px;color:var(--text2);cursor:pointer;user-select:none;background:none;border:none;font-family:var(--sans);text-align:left;}
 .fx-switch{position:relative;width:38px;height:22px;border-radius:999px;background:var(--border2);transition:background .25s;flex-shrink:0;}
@@ -3400,6 +3406,13 @@ function factDesc(p,k){
   if(k==='cristal'){const x=xpTodos(p).map(c=>xpNombre(p,c.n));return(x.length?x:factCristalesTxt(p)).join(' + ');}
   return factArmTxt(p,k);
 }
+/* Mandan un solo ojo: el item queda 'pendiente' con la boleta de ese y la nota
+   "FALTA EL DERECHO · VA SOLO EL IZQUIERDO". Asi no cambia nada en el servidor y
+   el programa la muestra en Casinos. Devuelve el ojo que YA mandaron (R / L). */
+const FACT_OJO={R:'derecho',L:'izquierdo'};
+const FACT_OJO_RE=/^FALTA EL (DERECHO|IZQUIERDO) · VA SOLO EL (?:DERECHO|IZQUIERDO)(?: · )?/;
+function factOjo(nota){const m=String(nota||'').match(FACT_OJO_RE);return m?(m[1]==='DERECHO'?'L':'R'):'';}
+function factOtro(o){return FACT_OJO[o==='R'?'L':'R'];}
 function factItems(p){
   const claves=FACT_CLAVES.filter(k=>factAplica(p,k));
   const nArm=claves.filter(factEsArm).length;
@@ -3413,7 +3426,8 @@ function factItems(p){
       desc:factDesc(p,k),
       estado:factEst(p['proc_'+k])||'pendiente',
       boleta:String(p['proc_'+k+'_boleta']||'').trim(),
-      nota:String(p['proc_'+k+'_nota']||'').trim(),
+      ojo:factEst(p['proc_'+k])==='pendiente'?factOjo(p['proc_'+k+'_nota']):'',
+      nota:String(p['proc_'+k+'_nota']||'').trim().replace(FACT_OJO_RE,''),
     };
   });
 }
@@ -3429,10 +3443,11 @@ function factClase(e){return e==='facturado'?'ok':e==='no_hay'?'no':'pend';}
 function factTextoItem(i){
   if(i.estado==='facturado')return i.boleta?`Boleta ${i.boleta}`:'Facturado';
   if(i.estado==='no_hay')return'No hay';
+  if(i.ojo)return`Falta el ${factOtro(i.ojo)} · va solo el ${FACT_OJO[i.ojo]}${i.boleta?` (boleta ${i.boleta})`:''}`;
   return'Falta facturar';
 }
 function factTextoChip(i){
-  const base=factTextoItem(i);
+  const base=i.ojo?`Falta el ${factOtro(i.ojo)}`:factTextoItem(i);
   if(i.estado!=='facturado'&&i.nota){
     const corta=i.nota.length>28?i.nota.slice(0,26)+'…':i.nota;
     return `${base} · ${corta}`;
@@ -3448,7 +3463,7 @@ function factChips(p){
 function factResumen(p){
   if(!factTieneDatos(p))return'';
   return factItems(p).map(i=>{
-    const est=i.estado==='facturado'?(i.boleta||'facturado'):i.estado==='no_hay'?'no hay':'falta facturar';
+    const est=i.estado==='facturado'?(i.boleta||'facturado'):i.estado==='no_hay'?'no hay':i.ojo?factTextoItem(i).toLowerCase():'falta facturar';
     return `${i.label} ${est}${i.estado!=='facturado'&&i.nota?` (${i.nota})`:''}`;
   }).join(' · ');
 }
@@ -3465,7 +3480,7 @@ function factPanel(p){
 function factPrint(p){
   if(!factTieneDatos(p))return'';
   const filas=factItems(p).map(i=>{
-    const est=i.estado==='facturado'?`BOLETA ${esc(i.boleta||'—')}`:i.estado==='no_hay'?'NO HAY':'FALTA FACTURAR';
+    const est=i.estado==='facturado'?`BOLETA ${esc(i.boleta||'—')}`:i.estado==='no_hay'?'NO HAY':i.ojo?`FALTA EL ${factOtro(i.ojo).toUpperCase()}<div class="print-fact-nota">Va solo el ${FACT_OJO[i.ojo]}${i.boleta?` · boleta ${esc(i.boleta)}`:''}</div>`:'FALTA FACTURAR';
     return`<div class="print-fact-row"><div><div class="print-fact-nom">${esc(i.label)}</div>${i.desc?`<div class="print-fact-desc">${esc(i.desc)}</div>`:''}</div><div><div class="print-fact-est ${factClase(i.estado)}">${est}</div>${i.nota?`<div class="print-fact-nota">${esc(i.nota)}</div>`:''}</div></div>`;
   }).join('');
   return`<div class="print-card print-fact"><div class="print-section-title">Facturación Rabaquino</div>${filas}</div>`;
@@ -3494,12 +3509,19 @@ function abrirFacturacion(id){
   // Lo mas comun es que facturen todo: arranca en Facturado. Si ya se habia
   // procesado con esta ventana, arranca con lo que quedo guardado.
   const st={};
-  items.forEach(i=>{st[i.k]={e:yaTenia?i.estado:'facturado',boleta:i.boleta,nota:i.nota,heur:!factEst(p['proc_'+i.k])};});
+  items.forEach(i=>{st[i.k]={e:i.ojo?'facturado':yaTenia?i.estado:'facturado',boleta:i.boleta,nota:i.nota,heur:!factEst(p['proc_'+i.k])};});
   // "Misma boleta": cada fila puede copiar la boleta de la primera fila
   // facturada que tenga arriba. Arranca prendido salvo que ya se hubiera
   // guardado una boleta distinta.
   const misma={};
   items.forEach((i,n)=>{const ref=items.slice(0,n).find(r=>st[r.k].boleta);misma[i.k]=!(st[i.k].boleta&&ref&&st[i.k].boleta!==st[ref.k].boleta)&&!(st[i.k].boleta&&!ref&&n>0);});
+  // Un solo ojo: solo si el pedido lleva un par y los dos ojos tienen graduacion.
+  const cri=items.find(i=>i.k==='cristal'),yaFue=cri?cri.ojo:'';
+  let soloOjo=yaFue;
+  const puedeUnOjo=!!cri&&(!!yaFue||(()=>{const xs=xpTodos(p),g=xs.length===1&&factCristalesTxt(p).length===1&&!xs[0].extras.includes('MEDIO PAR')?xpGrads(p,xs[0]):null;return!!g&&g.ojos.every(Boolean);})());
+  const parcial=k=>k==='cristal'&&!!soloOjo&&st[k].e==='facturado';
+  // Lo que ya fue con la primera boleta no cambia cuando mandan el otro ojo.
+  if(yaFue)items.forEach(i=>{if(i.k!=='cristal'&&st[i.k].boleta)misma[i.k]=false;});
   const generalInicial=yaTenia?'':String(getNumeroBoleta(p)||'').trim();
 
   // Multifocal o fotocromatico: un toque de control antes de facturarlo.
@@ -3518,6 +3540,10 @@ function abrirFacturacion(id){
         <span class="fx-seg-thumb"></span>
         ${FX_OPC.map(([v,t,ic])=>`<button type="button" role="radio" data-v="${v}">${ic}<span>${t}</span></button>`).join('')}
       </div>
+      ${i.k==='cristal'&&puedeUnOjo?`<div class="fx-plegable" data-p="ojo"><div>
+        <div class="fx-ojos" role="radiogroup" aria-label="Qué ojos mandan">${[['',yaFue?'Ya van los dos':'Van los dos'],['R','Solo el derecho'],['L','Solo el izquierdo']].map(([v,t])=>`<button type="button" role="radio" data-ojo="${v}">${t}</button>`).join('')}</div>
+        <div class="fx-hint" id="fx-ojo-hint"></div>
+      </div></div>`:''}
       <div class="fx-plegable" data-p="boleta"><div>
         ${i.k==='cristal'&&xpPide?`<label class="fx-xpok"><input type="checkbox" id="fx-xpok"><span>${xpTodos(p).some(x=>x.duda)?'Consulté con Óptica Roma qué cristal lleva':`Revisé el cristal: es ${esc(i.desc)}`}</span></label><div class="fx-err" id="fx-xpok-err"></div>`:''}
         ${n>0?`<button type="button" class="fx-misma"><span class="fx-switch"></span><span>Misma boleta que <span class="fx-misma-ref"></span> <span class="fx-espejo"></span></span></button>`:''}
@@ -3586,15 +3612,22 @@ function abrirFacturacion(id){
       seg.dataset.i=idx>=0?String(idx):'';
       seg.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===e;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
       abrir(fila,'boleta',e==='facturado');
-      abrir(fila,'nota',e==='no_hay'||e==='pendiente');
+      const solo=parcial(i.k);
+      if(i.k==='cristal'&&puedeUnOjo){
+        abrir(fila,'ojo',e==='facturado');
+        fila.querySelectorAll('.fx-ojos button').forEach(b=>{const on=b.dataset.ojo===soloOjo;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
+        const h=$('#fx-ojo-hint'),t=soloOjo?`Queda en Pendientes hasta que manden el ${factOtro(soloOjo)}.`:yaFue?`Si el ${factOtro(yaFue)} va con otra boleta, poné ese número: quedan las dos.`:'';
+        h.style.display=t?'':'none';h.textContent=t;
+      }
+      abrir(fila,'nota',e==='no_hay'||e==='pendiente'||solo);
       abrir(fila,'despues',e==='pendiente');
       const titN=fila.querySelector('.fx-nota-tit');
-      if(titN)titN.textContent=e==='pendiente'?'¿Lo van a reponer o cuándo llega?':'¿Qué pasó con el stock?';
+      if(titN)titN.textContent=solo?`¿Cuándo mandan el ${factOtro(soloOjo)}?`:e==='pendiente'?'¿Lo van a reponer o cuándo llega?':'¿Qué pasó con el stock?';
       const inpNota=inpN(i.k);
-      if(inpNota)inpNota.placeholder=e==='pendiente'?(i.arm?'Ej: lo vamos a reponer / llega en la semana':'Ej: lo vamos a reponer / pedido al laboratorio'):(i.arm?'Ej: no hay en C3, sí en C1':'Ej: sin stock en esa graduación');
+      if(inpNota)inpNota.placeholder=e==='pendiente'||solo?(i.arm?'Ej: lo vamos a reponer / llega en la semana':'Ej: lo vamos a reponer / pedido al laboratorio'):(i.arm?'Ej: no hay en C3, sí en C1':'Ej: sin stock en esa graduación');
       const rNo=fila.querySelector('.fx-rapidos[data-r="no_hay"]'),rPend=fila.querySelector('.fx-rapidos[data-r="pendiente"]');
       if(rNo)rNo.style.display=e==='no_hay'?'':'none';
-      if(rPend)rPend.style.display=e==='pendiente'?'':'none';
+      if(rPend)rPend.style.display=e==='pendiente'||solo?'':'none';
       const valNota=(inpNota?inpNota.value:'').trim();
       fila.querySelectorAll('.fx-rapidos button').forEach(b=>b.classList.toggle('on',valNota.length>0&&b.textContent===valNota));
       const sw=fila.querySelector('.fx-misma');
@@ -3622,8 +3655,10 @@ function abrirFacturacion(id){
     const pend=act.filter(i=>st[i.k].e==='pendiente');
     const nohay=act.filter(i=>st[i.k].e==='no_hay');
     let clase='ok',t='Queda procesado',sub='';
+    const solo=act.some(i=>parcial(i.k));
     const boletas=[...new Set(act.filter(i=>st[i.k].e==='facturado').map(i=>boletaDe(i.k)).filter(Boolean))];
     if(!act.length){sub=$('#fx-b-general').value.trim()?`Boleta ${$('#fx-b-general').value.trim()}`:'Falta el número de boleta';}
+    else if(solo){clase='medias';t=`Va solo el ${FACT_OJO[soloOjo]}`;sub=`Queda en Pendientes hasta que manden el ${factOtro(soloOjo)}${pend.length?` y facturen ${lista(pend.map(factNombre))}`:''}`;}
     else if(pend.length===act.length){clase='medias';t='Sigue pendiente';sub='No se marca nada como facturado todavía';}
     else if(pend.length){clase='medias';t='Queda a medias';sub=`Vuelve a Pendientes hasta facturar ${lista(pend.map(factNombre))}`;}
     else if(nohay.length){clase='falta';t=`Queda procesado · falta ${lista(nohay.map(factNombre))}`;sub='Óptica Roma ve que no hay y lo resuelve';}
@@ -3643,7 +3678,7 @@ function abrirFacturacion(id){
     const tipoChip=item&&item.arm?'armazon':'cristal';
     const valActual=inpN(k).value.trim();
     if(prev==='no_hay'&&v==='pendiente'&&FX_RAPIDOS[tipoChip].includes(valActual))inpN(k).value='';
-    else if(prev==='pendiente'&&v==='no_hay'&&FX_RAPIDOS_PEND[tipoChip].includes(valActual))inpN(k).value='';
+    else if((prev==='pendiente'||prev==='facturado')&&v==='no_hay'&&FX_RAPIDOS_PEND[tipoChip].includes(valActual))inpN(k).value='';
     st[k].e=v;
     const ico=filaDe(k).querySelector('.fx-item-ico');
     ico.classList.remove('pop');void ico.offsetWidth;ico.classList.add('pop');
@@ -3677,6 +3712,7 @@ function abrirFacturacion(id){
       pintar();
       inpN(i.k).focus();
     });
+    fila.querySelectorAll('.fx-ojos button').forEach(b=>b.onclick=()=>{soloOjo=b.dataset.ojo;limpiarErrores();pintar();});
     inpN(i.k).addEventListener('input',()=>pintar());
     const otro=fila.querySelector('.fx-otro');
     if(otro)otro.onclick=()=>{fila.dataset.antes=st[i.k].e;elegir(i.k,'no_corresponde');};
@@ -3701,7 +3737,7 @@ function abrirFacturacion(id){
   }
   function onTecla(e){
     if(e.key==='Escape'){e.stopPropagation();cerrar();}
-    else if(e.key==='Enter'&&!e.shiftKey&&!(e.target&&e.target.closest&&e.target.closest('.fx-seg,.fx-rapidos,.fx-misma,.fx-otro,.fx-fuera,.fx-cerrar,.fx-btn'))){e.preventDefault();guardar();}
+    else if(e.key==='Enter'&&!e.shiftKey&&!(e.target&&e.target.closest&&e.target.closest('.fx-seg,.fx-ojos,.fx-rapidos,.fx-misma,.fx-otro,.fx-fuera,.fx-cerrar,.fx-btn'))){e.preventDefault();guardar();}
   }
   document.addEventListener('keydown',onTecla,true);
   $('.fx-cerrar').onclick=cerrar;
@@ -3734,19 +3770,24 @@ function abrirFacturacion(id){
 
     const data={};
     items.forEach(i=>{
-      const e=st[i.k].e;
-      data['proc_'+i.k]=e;
-      data['proc_'+i.k+'_boleta']=e==='facturado'?boletaDe(i.k).slice(0,40):null;
-      data['proc_'+i.k+'_nota']=(e==='no_hay'||e==='pendiente')?(inpN(i.k).value.trim().slice(0,160)||null):null;
+      const e=st[i.k].e,solo=parcial(i.k),txt=inpN(i.k).value.trim();
+      let bol=e==='facturado'?boletaDe(i.k):'';
+      // Mandan el que faltaba con otra boleta: quedan las dos.
+      if(bol&&i.ojo&&!solo&&i.boleta&&!bol.split(' / ').includes(i.boleta))bol=`${i.boleta} / ${bol}`;
+      data['proc_'+i.k]=solo?'pendiente':e;
+      data['proc_'+i.k+'_boleta']=bol.slice(0,40)||null;
+      data['proc_'+i.k+'_nota']=solo?`FALTA EL ${factOtro(soloOjo).toUpperCase()} · VA SOLO EL ${FACT_OJO[soloOjo].toUpperCase()}${txt?' · '+txt:''}`.slice(0,160)
+        :e==='no_hay'&&i.ojo?`No hay el ${factOtro(i.ojo)} · ya fue el ${FACT_OJO[i.ojo]}${i.boleta?` (boleta ${i.boleta})`:''}${txt?' · '+txt:''}`.slice(0,160)
+        :(e==='no_hay'||e==='pendiente')?(txt.slice(0,160)||null):null;
     });
     // Lo que no se factura queda anotado, para que nadie lo vuelva a pedir.
     FACT_CLAVES.forEach(k=>{
       if(items.find(i=>i.k===k)||factEst(p['proc_'+k]))return;
       if(k==='cristal'||factArmTxt(p,k))data['proc_'+k]='no_corresponde';
     });
-    const completo=act.every(i=>st[i.k].e==='facturado'||st[i.k].e==='no_hay');
+    const completo=act.every(i=>!parcial(i.k)&&(st[i.k].e==='facturado'||st[i.k].e==='no_hay'));
     const boletas=act.length
-      ?[...new Set(act.filter(i=>st[i.k].e==='facturado').map(i=>boletaDe(i.k)).filter(Boolean))]
+      ?[...new Set(act.flatMap(i=>String(data['proc_'+i.k+'_boleta']||(i.ojo?i.boleta:'')).split(' / ')).filter(Boolean))]
       :[$('#fx-b-general').value.trim()];
     data.estado=completo?'procesado':'pendiente';
     data.fecha_procesado=completo?((p.estado==='procesado'&&p.fecha_procesado)?p.fecha_procesado:new Date().toISOString()):null;
@@ -3768,7 +3809,7 @@ function abrirFacturacion(id){
     try{localStorage.setItem('boletas',JSON.stringify(BOLETAS));}catch(e){}
     if(completo){NOTIFIED_IDS.delete(String(id));try{localStorage.setItem('notified_ids',JSON.stringify([...NOTIFIED_IDS]));}catch(e){}}
     const pend=act.filter(i=>st[i.k].e==='pendiente').length;
-    const subListo=!completo?'Queda en Pendientes hasta facturar lo que falta.'
+    const subListo=!completo?act.some(i=>parcial(i.k))?`Queda en Pendientes hasta que manden el ${factOtro(soloOjo)}.`:'Queda en Pendientes hasta facturar lo que falta.'
       :(factResumen(p)||(data.numero_boleta?`Boleta ${data.numero_boleta}`:''));
     $('.fx-vista').innerHTML=`<div class="fx-listo">
       <svg width="76" height="76" viewBox="0 0 56 56" fill="none" stroke="${completo?'#22C58B':'#FBBF24'}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="25"/><path d="M17 29l7 7 15-16"/></svg>
